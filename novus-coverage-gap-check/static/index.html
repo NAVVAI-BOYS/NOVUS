@@ -1,0 +1,1441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Novus Group · The Coverage Gap Check</title>
+<style>
+:root{
+  --ink:#0C1F4B;
+  --ink-2:#274070;
+  --blue:#2A4FC4;
+  --blue-d:#1E3A9B;
+  --blue-l:#EAEFFB;
+  --paper:#FFFFFF;
+  --wash:#F5F7FC;
+  --line:#DCE3F1;
+  --grey:#61708F;
+  --good:#1B7A5A;
+  --good-l:#E6F4EF;
+  --warn:#A8631A;
+  --warn-l:#FBF1E3;
+  --risk:#B4342C;
+  --risk-l:#FBEBEA;
+  --shadow:0 1px 2px rgba(12,31,75,.05),0 8px 24px rgba(12,31,75,.07);
+  --radius:14px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto} *{animation:none!important;transition:none!important}}
+body{
+  margin:0;background:var(--wash);color:var(--ink);
+  font-family:"Segoe UI",Roboto,-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif;
+  font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4{margin:0;line-height:1.2;font-weight:700;letter-spacing:-.015em}
+p{margin:0 0 12px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.narrow{max-width:880px;margin:0 auto;padding:0 20px}
+
+/* ---------- top bar ---------- */
+.top{position:sticky;top:0;z-index:60;background:#fff;border-bottom:1px solid var(--line)}
+.top-in{max-width:1180px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:14px}
+.brand{display:flex;align-items:center;gap:10px;cursor:pointer;background:none;border:0;padding:0;font:inherit;color:inherit}
+.brand .logo{display:block;height:42px;width:auto}
+.brand-tx{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.brand-tx b{font-size:20px;letter-spacing:-.03em;color:var(--ink)}
+.brand-tx span{font-size:11px;letter-spacing:.32em;color:var(--grey);text-transform:uppercase;margin-top:2px}
+.top-sp{flex:1}
+.cur{display:flex;gap:2px;background:var(--wash);border:1px solid var(--line);border-radius:999px;padding:3px}
+.cur button{border:0;background:none;padding:5px 10px;border-radius:999px;font:inherit;font-size:13px;font-weight:600;color:var(--grey);cursor:pointer}
+.cur button[aria-pressed="true"]{background:var(--blue);color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;
+  background:var(--blue);color:#fff;font:inherit;font-weight:700;font-size:15px;padding:12px 26px;cursor:pointer;
+  transition:background .15s ease,transform .15s ease}
+.btn:hover{background:var(--blue-d)}
+.btn:active{transform:translateY(1px)}
+.btn.alt{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.btn.alt:hover{background:var(--wash)}
+.btn.sm{padding:9px 18px;font-size:14px}
+.btn.ghost{background:transparent;color:var(--blue);border:1.5px solid var(--blue)}
+.btn.ghost:hover{background:var(--blue-l)}
+:focus-visible{outline:3px solid #7C97E8;outline-offset:2px}
+.ribbon{position:fixed;right:14px;bottom:14px;z-index:70;background:var(--ink);color:#fff;font-size:11px;
+  letter-spacing:.16em;text-transform:uppercase;font-weight:700;padding:7px 13px;border-radius:999px;opacity:.92}
+
+/* ---------- hero ---------- */
+.hero{background:linear-gradient(168deg,#0C1F4B 0%,#15306E 52%,#1E3A9B 100%);color:#fff;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;left:-5%;right:-5%;bottom:-70px;height:140px;background:var(--wash);border-radius:50% 50% 0 0}
+.hero-in{position:relative;z-index:2;max-width:1080px;margin:0 auto;padding:52px 20px 96px}
+.eyebrow{font-size:11.5px;letter-spacing:.34em;text-transform:uppercase;font-weight:700;color:#9DB6F0}
+.hero h1{font-size:clamp(32px,5.4vw,54px);margin:14px 0 12px;letter-spacing:-.03em}
+.hero h1 em{font-style:normal;color:#8FB0FF}
+.hero .lede{font-size:clamp(16px,2vw,19px);color:#D7E1F7;max-width:660px;margin-bottom:6px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px;align-items:center}
+.hero-cta .btn{background:#fff;color:var(--ink)}
+.hero-cta .btn:hover{background:#E7EDFB}
+.hero-cta .btn.alt{background:transparent;color:#fff;border-color:rgba(255,255,255,.45)}
+.hero-cta .btn.alt:hover{background:rgba(255,255,255,.1)}
+.hero-note{font-size:13px;color:#A9BEE8}
+
+/* ---------- signature ---------- */
+.sig{margin-top:34px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:18px;padding:18px 18px 14px;backdrop-filter:blur(2px)}
+.sig-head{display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;justify-content:space-between;margin-bottom:6px}
+.sig-head h3{font-size:15px;color:#fff}
+.sig-head span{font-size:12.5px;color:#A9BEE8}
+.sig-live{font-size:clamp(17px,2.6vw,22px);font-weight:700;color:#fff;margin:8px 0 2px}
+.sig-live b{color:#8FB0FF;font-size:1.25em}
+.sig-sub{font-size:12.5px;color:#A9BEE8;margin-bottom:10px}
+.chan-btn{cursor:pointer}
+.chan-btn:focus-visible rect{stroke:#fff;stroke-width:2}
+.sweep{animation:sweep 5.5s linear infinite}
+@keyframes sweep{0%{transform:translateX(0)}100%{transform:translateX(392px)}}
+.blip-on{animation:pop 5.5s linear infinite}
+@keyframes pop{0%,100%{opacity:.55}50%{opacity:1}}
+
+/* ---------- generic blocks ---------- */
+.sec{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px;margin:18px 0;box-shadow:var(--shadow)}
+.kick{font-size:11px;letter-spacing:.24em;text-transform:uppercase;font-weight:800;color:var(--blue);margin-bottom:8px}
+.kick.g{color:var(--grey)}
+.sec h2{font-size:clamp(21px,3vw,27px);margin-bottom:10px}
+.sec h3{font-size:18px;margin:22px 0 8px}
+.sec h4{font-size:15px;margin:0 0 6px}
+.lead{color:var(--ink-2);font-size:15.5px}
+.muted{color:var(--grey);font-size:13.5px}
+.rule{height:1px;background:var(--line);margin:22px 0}
+ul.bul{margin:0 0 12px;padding-left:20px}
+ul.bul li{margin-bottom:7px}
+.card{background:var(--wash);border:1px solid var(--line);border-radius:12px;padding:16px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:12px}
+.tile{background:var(--wash);border:1px solid var(--line);border-radius:12px;padding:14px}
+.tile .t-l{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:var(--grey)}
+.tile .t-v{font-size:24px;font-weight:800;letter-spacing:-.03em;margin:4px 0 3px}
+.tile .t-s{font-size:12.5px;color:var(--grey);line-height:1.45}
+.pill{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;border-radius:999px}
+.p-hi{background:var(--risk-l);color:var(--risk)}
+.p-md{background:var(--warn-l);color:var(--warn)}
+.p-ok{background:var(--good-l);color:var(--good)}
+.p-bl{background:var(--blue-l);color:var(--blue-d)}
+@media(max-width:760px){.grid2,.grid3{grid-template-columns:1fr}}
+
+/* ---------- home ---------- */
+.lane-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:6px}
+@media(max-width:820px){.lane-grid{grid-template-columns:1fr}}
+.lane{text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:18px;cursor:pointer;font:inherit;color:inherit;transition:border-color .15s,transform .15s,box-shadow .15s}
+.lane:hover{border-color:var(--blue);transform:translateY(-2px);box-shadow:var(--shadow)}
+.lane b{display:block;font-size:16.5px;margin-bottom:6px}
+.lane span{font-size:13.5px;color:var(--grey);display:block}
+.lane .go{margin-top:12px;font-size:13px;font-weight:700;color:var(--blue)}
+.stat-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.stat-strip div{padding:14px 16px;border-right:1px solid var(--line)}
+.stat-strip div:last-child{border-right:0}
+.stat-strip b{display:block;font-size:22px;letter-spacing:-.03em}
+.stat-strip span{font-size:12px;color:var(--grey)}
+@media(max-width:760px){.stat-strip{grid-template-columns:1fr 1fr}.stat-strip div{border-bottom:1px solid var(--line)}}
+
+/* ---------- questions ---------- */
+.qwrap{max-width:760px;margin:0 auto;padding:26px 20px 60px}
+.prog{height:6px;background:var(--line);border-radius:999px;overflow:hidden;margin-bottom:8px}
+.prog i{display:block;height:100%;background:var(--blue);transition:width .25s ease}
+.qmeta{display:flex;justify-content:space-between;font-size:12.5px;color:var(--grey);margin-bottom:16px}
+.qcard{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px;box-shadow:var(--shadow)}
+.qcard h2{font-size:clamp(19px,2.6vw,24px);margin-bottom:8px}
+.qhelp{color:var(--grey);font-size:14px;margin-bottom:16px}
+.opt{display:block;width:100%;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:9px;cursor:pointer;font:inherit;transition:border-color .12s,background .12s}
+.opt:hover{border-color:var(--blue);background:var(--blue-l)}
+.opt[aria-pressed="true"]{border-color:var(--blue);background:var(--blue-l);font-weight:600}
+.own{margin-top:14px;border-top:1px dashed var(--line);padding-top:14px}
+.own label{display:block;font-size:13px;font-weight:700;margin-bottom:6px}
+.own textarea{width:100%;min-height:64px;border:1.5px solid var(--line);border-radius:10px;padding:10px;font:inherit;font-size:14px;resize:vertical}
+.own .row{display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap}
+.qnav{display:flex;justify-content:space-between;margin-top:18px;gap:10px}
+.err{background:var(--risk-l);color:var(--risk);border:1px solid #F1C9C5;border-radius:10px;padding:10px 12px;font-size:13.5px;margin-top:12px}
+
+/* ---------- gate ---------- */
+.gate label{display:block;font-size:13px;font-weight:700;margin:12px 0 5px}
+.gate input{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:11px;font:inherit;font-size:15px}
+
+/* ---------- report ---------- */
+.rep-head{background:linear-gradient(168deg,#0C1F4B 0%,#1E3A9B 100%);color:#fff;padding:30px 0 34px}
+.rep-head .kick{color:#9DB6F0}
+.rep-logo{display:inline-block;background:#fff;border-radius:10px;padding:9px 14px;margin-bottom:16px}
+.rep-logo img{display:block;height:38px;width:auto}
+.rep-head h1{font-size:clamp(24px,4vw,38px);margin:6px 0 8px}
+.rep-head .sub{color:#C6D5F3;font-size:14px}
+.verdict-num{font-size:clamp(46px,9vw,72px);font-weight:800;letter-spacing:-.04em;line-height:1}
+.verdict-word{font-size:clamp(22px,3.4vw,30px);font-weight:800;margin-top:2px}
+.bands{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:16px}
+@media(max-width:820px){.bands{grid-template-columns:1fr 1fr}}
+.band{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:11px 12px}
+.band.here{background:#fff;color:var(--ink);border-color:#fff}
+.band .b-r{font-size:10.5px;letter-spacing:.14em;font-weight:800;text-transform:uppercase;color:#9DB6F0}
+.band.here .b-r{color:var(--blue)}
+.band .b-n{font-size:14.5px;font-weight:800;margin:3px 0 4px}
+.band .b-m{font-size:12.5px;line-height:1.45;color:#C6D5F3}
+.band.here .b-m{color:var(--ink-2)}
+.walk{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+@media(max-width:820px){.walk{grid-template-columns:1fr 1fr}}
+.stop{text-align:left;background:var(--wash);border:1px solid var(--line);border-radius:12px;padding:12px;cursor:pointer;font:inherit;color:inherit}
+.stop:hover{border-color:var(--blue)}
+.stop b{display:block;font-size:14px;margin:4px 0 3px}
+.stop .n{font-size:11px;font-weight:800;color:var(--blue)}
+.stop .m{font-size:12px;color:var(--grey)}
+.fifteen{background:var(--blue-l);border:1px solid #C8D6F6;border-radius:12px;padding:16px}
+.fifteen ul{margin:0;padding-left:20px}
+.fifteen li{margin-bottom:8px}
+.area{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:12px}
+.area-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.area h4{font-size:17px}
+.score-big{font-size:22px;font-weight:800;letter-spacing:-.03em;white-space:nowrap}
+.bar{position:relative;height:14px;background:var(--wash);border:1px solid var(--line);border-radius:999px;margin:10px 0 4px;overflow:hidden}
+.bar .shade{position:absolute;left:30%;width:40%;top:0;bottom:0;background:#EDF1FA}
+.bar i{position:absolute;left:0;top:0;bottom:0;background:var(--blue);border-radius:999px}
+.anchor{font-size:12.5px;color:var(--grey);margin:2px 0}
+.qrow{border-top:1px dashed var(--line);padding:10px 0 2px;display:flex;justify-content:space-between;gap:12px}
+.qrow .q{font-size:14px}
+.qrow .a{font-size:13.5px;color:var(--ink-2);font-style:italic}
+.qrow .s{font-weight:800;font-size:15px;white-space:nowrap}
+.work{background:var(--wash);border:1px solid var(--line);border-radius:12px;padding:16px;margin:12px 0}
+.work .l{font-family:"SFMono-Regular",Consolas,monospace;font-size:13.5px;margin-bottom:6px}
+.big-money{font-size:clamp(34px,7vw,52px);font-weight:800;letter-spacing:-.04em;line-height:1.05}
+.lever{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:10px}
+.lever label{display:block;font-size:13.5px;font-weight:700}
+.lever .h{font-size:12.5px;color:var(--grey);margin-bottom:8px}
+.lever .row{display:flex;align-items:center;gap:12px}
+.lever input[type=range]{flex:1;accent-color:var(--blue)}
+.lever .val{font-weight:800;min-width:92px;text-align:right}
+.mod{background:var(--wash);border:1px solid var(--line);border-radius:10px;padding:12px}
+.mod b{display:block;font-size:14px;margin-bottom:3px}
+.mod span{font-size:12.5px;color:var(--grey)}
+.gap{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:14px;background:#fff}
+.gap-h{background:var(--wash);border-bottom:1px solid var(--line);padding:11px 14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.gap-h .lft{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.gap-h .n{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--grey)}
+.gap-b{display:grid;grid-template-columns:1fr 1fr}
+@media(max-width:760px){.gap-b{grid-template-columns:1fr}}
+.gap-c{padding:14px 16px}
+.gap-c:first-child{border-right:1px solid var(--line)}
+@media(max-width:760px){.gap-c:first-child{border-right:0;border-bottom:1px solid var(--line)}}
+.gap-c h5{margin:0 0 10px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--blue);font-weight:800}
+.dl{margin:0}
+.dl dt{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--grey);font-weight:800;margin-top:9px}
+.dl dt:first-child{margin-top:0}
+.dl dd{margin:2px 0 0;font-size:14px}
+.move{display:flex;gap:14px;border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:10px;background:#fff}
+.move .num{width:30px;height:30px;flex:none;border-radius:50%;background:var(--blue);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:15px}
+.move .meta{font-size:12.5px;color:var(--grey);margin-top:6px}
+.phase{border:1px solid var(--line);border-left:5px solid var(--blue);border-radius:12px;padding:16px;margin-bottom:12px;background:#fff}
+.phase .tag{font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--blue)}
+.phase .own-by{font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--grey);margin-top:8px}
+.phase.dash{border-left-style:dashed;border-left-color:var(--grey)}
+.state{background:var(--wash);border:1px solid var(--line);border-radius:12px;padding:16px}
+.state .lbl{font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:var(--grey);margin-bottom:8px}
+.state .item{border-top:1px dashed var(--line);padding-top:8px;margin-top:8px;font-size:14px}
+.state .item:first-of-type{border-top:0;padding-top:0;margin-top:0}
+.rcpt{border-top:1px solid var(--line);padding:12px 0}
+.rcpt .tg{font-size:10.5px;letter-spacing:.14em;font-weight:800;text-transform:uppercase;color:var(--blue)}
+.rcpt .qq{font-size:13px;color:var(--grey);margin:3px 0}
+.rcpt .aa{font-size:14.5px;font-weight:600}
+.rcpt .rr{font-size:13.5px;color:var(--ink-2);margin-top:3px}
+.gloss{border-top:1px solid var(--line);padding:12px 0}
+.gloss b{display:block;font-size:14.5px;margin-bottom:2px}
+.gloss span{font-size:13.5px;color:var(--ink-2)}
+.cta{background:linear-gradient(168deg,#0C1F4B,#1E3A9B);color:#fff;border-radius:16px;padding:26px}
+.cta h2{color:#fff}
+.cta p{color:#C6D5F3}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.acts .btn{background:#fff;color:var(--ink)}
+.acts .btn.alt{background:transparent;color:#fff;border-color:rgba(255,255,255,.45)}
+.hidden{display:none!important}
+.chart-note{font-size:13px;color:var(--grey)}
+.centre{text-align:center}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="top-in">
+    <button class="brand" id="brandBtn" aria-label="Novus Group, back to the start">
+      <img class="logo" src="data:image/png;base64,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" alt="Novus Group">
+      <span class="brand-tx"><b>novus group</b><span>Innovate · Monitor · Measure</span></span>
+    </button>
+    <span class="top-sp"></span>
+    <div class="cur" id="curSel" role="group" aria-label="Currency"></div>
+    <button class="btn sm" id="topStart">Start the check</button>
+  </div>
+</div>
+
+<!-- ======================= HOME ======================= -->
+<main id="home">
+  <section class="hero">
+    <div class="hero-in">
+      <div class="eyebrow">The Coverage Gap Check · free · about five minutes</div>
+      <h1>You know what was said about you.<br><em>Do you know what wasn't sent to you?</em></h1>
+      <p class="lede">A short check that scores how much of your coverage you actually see, how late you find out, whether you can prove what it did, and what assembling it by hand is costing you. Your figures, our arithmetic, no sales pitch inside the report.</p>
+      <div class="hero-cta">
+        <button class="btn" id="heroStart">Start the check</button>
+        <button class="btn alt" id="heroWhat">What it is, in one line</button>
+      </div>
+      <p class="hero-note">No cost, no install, and it commits you to nothing. Nothing is sent anywhere in this preview.</p>
+
+      <div class="sig">
+        <div class="sig-head">
+          <h3>Tap a channel to switch it on or off</h3>
+          <span>An illustration, not your numbers</span>
+        </div>
+        <div id="sigSvgHolder"></div>
+        <div class="sig-live" id="sigLive"></div>
+        <div class="sig-sub" id="sigSub"></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap" style="padding-bottom:50px">
+    <section class="sec" id="whatBox">
+      <div class="kick">What this is, and who it is for</div>
+      <h2>One goal: show you the coverage you are not seeing, and what that costs</h2>
+      <p class="lead">Novus Group monitors print, TV, radio, online and social media, and reads the coverage for tone and topic. This check sits in front of that. It asks about the way coverage reaches you today, scores four areas out of ten, prices the manual side of it using only figures you give us, and names the part of Novus that closes each gap.</p>
+      <div class="grid2" style="margin-top:16px">
+        <div class="card">
+          <h4>What you get out of it</h4>
+          <ul class="bul" style="margin-bottom:0">
+            <li>A score out of ten on each of the four areas, with the answer behind every score shown.</li>
+            <li>A yearly figure for the time your team spends assembling coverage by hand, with the arithmetic printed and every input adjustable.</li>
+            <li>Every gap named, quoted in your own words, and matched to the thing that closes it.</li>
+            <li>A first ninety days in the order that makes sense, and the one thing to do first.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>What it is not</h4>
+          <ul class="bul" style="margin-bottom:0">
+            <li>It is not a media report. It does not tell you what was said about you. That is what a Novus trial does, and this check ends by pointing at it.</li>
+            <li>It carries no Novus prices anywhere. What anything costs is a conversation, not a number on a web page.</li>
+            <li>It invents no money. If you did not give us a figure, no figure appears.</li>
+            <li>It will not put a currency value on a mention. Nobody honestly can, and the report says why.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card" style="margin-top:14px;background:var(--blue-l);border-color:#C8D6F6">
+        <b>The trade, stated plainly.</b> You get your four scores and your own cost figure in about five minutes. We get enough about how coverage reaches you to make the next conversation about your operation rather than about our brochure.
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="kick">Pick your seat</div>
+      <h2>Three versions of the check. Pick the one that describes you.</h2>
+      <p class="lead">The questions, the language and the report all change with your choice. Nothing else about the scoring changes.</p>
+      <div class="lane-grid" id="laneGrid"></div>
+    </section>
+
+    <section class="sec">
+      <div class="kick g">What the check measures you against</div>
+      <h2>Novus's own published source base</h2>
+      <p class="lead">Where the report talks about channels you are not covering, this is the map it is holding. These are Novus Group's published source counts, not an estimate of your coverage.</p>
+      <div class="stat-strip">
+        <div><b>3,500</b><span>Print sources</span></div>
+        <div><b>205</b><span>Broadcast sources</span></div>
+        <div><b>6</b><span>Social platforms plus blogs and forums</span></div>
+        <div><b>1,000,000</b><span>Online sources</span></div>
+      </div>
+      <p class="muted" style="margin-top:12px">Broadcast is monitored with speech to text quoted at up to 95% accuracy. Analysis reports are read by people, not scored automatically, which is the line this report holds throughout.</p>
+    </section>
+  </div>
+</main>
+
+<!-- ======================= QUESTIONS ======================= -->
+<main id="quiz" class="hidden">
+  <div class="qwrap">
+    <div class="prog"><i id="progBar" style="width:0%"></i></div>
+    <div class="qmeta"><span id="qCount"></span><span id="qLane"></span></div>
+    <div class="qcard" id="qCard"></div>
+  </div>
+</main>
+
+<!-- ======================= GATE ======================= -->
+<main id="gate" class="hidden">
+  <div class="qwrap">
+    <div class="qcard gate">
+      <div class="kick">Last step</div>
+      <h2>Where should the report go?</h2>
+      <p class="qhelp">Your answers are already scored. This is only so the report has a name on it and so you can be sent a copy. In this preview nothing is sent anywhere and nothing leaves your browser.</p>
+      <div class="grid2">
+        <div><label for="gFirst">First name</label><input id="gFirst" autocomplete="given-name"></div>
+        <div><label for="gLast">Surname</label><input id="gLast" autocomplete="family-name"></div>
+      </div>
+      <div class="grid2">
+        <div><label for="gEmail">Work email</label><input id="gEmail" type="email" autocomplete="email"></div>
+        <div><label for="gCo">Organisation</label><input id="gCo" autocomplete="organization"></div>
+      </div>
+      <div id="gateErr"></div>
+      <div class="qnav">
+        <button class="btn alt" id="gateBack">Back</button>
+        <button class="btn" id="gateGo">Show my report</button>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- ======================= REPORT ======================= -->
+<main id="report" class="hidden"></main>
+
+<div class="ribbon" id="ribbon">Demo preview</div>
+
+<script>
+"use strict";
+
+/* ============================================================
+   CURRENCY
+   Bands are set at LOCAL levels per currency, never converted.
+   Only the numeric value is stored; every label is generated.
+   ============================================================ */
+var CURS = {
+  ZAR:{sym:"R", name:"South African rand", rate:[300,500,750,1100]},
+  USD:{sym:"$", name:"US dollar",          rate:[45,75,110,160]},
+  GBP:{sym:"\u00A3", name:"pound sterling",rate:[35,60,90,130]},
+  EUR:{sym:"\u20AC", name:"euro",          rate:[40,70,105,150]}
+};
+var CURKEY = "ZAR";
+function cur(){ return CURS[CURKEY]; }
+function money(n){
+  var v = Math.round(Number(n)||0);
+  return cur().sym + v.toLocaleString("en-GB");
+}
+function num(n){ return (Math.round(Number(n)||0)).toLocaleString("en-GB"); }
+
+/* ============================================================
+   STATIC CONTENT
+   ============================================================ */
+var LANES = {
+  inhouse:{
+    name:"In-house communications or corporate affairs",
+    blurb:"You are responsible for what is said about one organisation, and for telling the executive what it means.",
+    who:"Comms managers, heads of corporate affairs, press office",
+    audience:"your executive",
+    outsiders:"journalists, customers and staff"
+  },
+  agency:{
+    name:"PR or communications agency",
+    blurb:"You monitor and report on coverage for a book of clients, and the reporting is part of what they pay for.",
+    who:"Account directors, insights leads, agency owners",
+    audience:"your clients",
+    outsiders:"your clients and their customers"
+  },
+  sponsor:{
+    name:"Marketing, brand or sponsorship",
+    blurb:"You need to show what campaigns, launches and sponsorships actually returned in visibility.",
+    who:"Brand managers, sponsorship leads, marketing directors",
+    audience:"your board",
+    outsiders:"partners, rights holders and customers"
+  }
+};
+
+var AREAS = {
+  reach:{name:"Reach", weakLabel:"Reach",
+    what:"How much of what is said about you actually reaches you.",
+    one:"one channel is watched and everything on the others goes past unseen.",
+    ten:"every channel and every market you operate in is covered, and you know when something has been missed."},
+  speed:{name:"Speed",
+    what:"Whether you find out in time to do something, or after it has travelled.",
+    one:"you hear about it from somebody outside the business, days later.",
+    ten:"the right person knows within the hour, including evenings and weekends."},
+  proof:{name:"Proof",
+    what:"Whether you can show what coverage did, or only that it happened.",
+    one:"you can produce a pile of links and nothing that answers the question asked.",
+    ten:"movement, tone and comparison against competitors are standing reports you can send as they are."},
+  effort:{name:"Effort",
+    what:"Whether coverage arrives ready to use, or gets assembled by hand every time.",
+    one:"every summary is rebuilt from searches, forwarded emails and a spreadsheet.",
+    ten:"coverage arrives where the work happens, in a format that goes out without editing."}
+};
+
+var BANDS = [
+  {min:8, name:"Ahead of the coverage",
+   mean:"You see it, you see it early, and you can show what it did.",
+   who:"Teams covering every channel with reporting that comes out of the system rather than out of a spreadsheet."},
+  {min:6, name:"Watching most of it",
+   mean:"Broadly covered, with one or two channels or markets still going past unseen.",
+   who:"Teams who have solved online and social and have not yet covered print or broadcast."},
+  {min:4, name:"Watching one window",
+   mean:"You see the part of the coverage that is easiest to see, and the rest reaches you when somebody forwards it.",
+   who:"Most teams running online alerts and doing everything else by hand."},
+  {min:0, name:"Finding out last",
+   mean:"People outside your organisation know what was said about you before you do.",
+   who:"Teams with no monitoring in place, or with cover on a single channel only."}
+];
+function bandFor(s){ for(var i=0;i<BANDS.length;i++){ if(s>=BANDS[i].min) return BANDS[i]; } return BANDS[3]; }
+function bandRange(i){ return ["8 or above","6 to 8","4 to 6","under 4"][i]; }
+
+var CHANNELS = [
+  {id:"online", name:"Online news", share:38},
+  {id:"social", name:"Social media", share:30},
+  {id:"print",  name:"Print", share:12},
+  {id:"tv",     name:"TV", share:10},
+  {id:"radio",  name:"Radio", share:7},
+  {id:"spons",  name:"Sponsorship visibility", share:3}
+];
+
+var MODULES = {
+  print:{n:"Print Media Monitoring", d:"Traditional and digital print publications, including community papers and trade titles."},
+  broad:{n:"Broadcast Media Monitoring", d:"TV and radio, transcribed with speech to text quoted at up to 95% accuracy."},
+  online:{n:"Online Media Monitoring", d:"Novus's own search engine across the online news sources they index worldwide."},
+  social:{n:"Social Media Monitoring", d:"X, Instagram, LinkedIn, Facebook, YouTube and TikTok, plus blogs and message boards."},
+  analysis:{n:"Analysis Reports", d:"Each article read by a person and reported on for tone, sentiment and topic."},
+  newsmon:{n:"News Monitor", d:"National print coverage across daily, weekly, community and trade titles."},
+  feed:{n:"News Feed", d:"Coverage delivered as XML, RSS or HTML into the place your team already works."},
+  spons:{n:"Sponsorship Monitoring", d:"Tracking and evaluating the visibility a sponsorship actually returned."},
+  press:{n:"Press Release Distribution", d:"Novus Press Bulletin, for getting your own side of a story out."}
+};
+
+/* ============================================================
+   QUESTIONS
+   score: null = routing, not scored
+   ============================================================ */
+function Q(o){ return o; }
+var SCORED = [
+ Q({id:"chan", area:"reach",
+   t:"Which channels are actively monitored for you today?",
+   h:"Monitored means somebody or something is watching it for your name, not that you would see it if you happened to look.",
+   o:[{l:"Online news only",s:2.5},{l:"Online news and social media",s:4.5},
+      {l:"Online, social and print",s:6},{l:"All of it, including TV and radio",s:8.5}],
+   fix:{work:["print","broad","online","social"],
+        closes:"Adding the channels nobody is watching is the only thing that changes what reaches you. Print, TV and radio are the ones that go unseen, and they are the ones your executive hears about from somebody else.",
+        good:"Every channel your audience actually uses is watched by default, and you stop finding out second hand.",
+        hurts:"A channel nobody is watching is not a quiet channel. It is a channel where you have no idea what was said, and no way to know whether it mattered."}}),
+ Q({id:"miss", area:"reach",
+   t:"How do you find out that your monitoring has missed something?",
+   h:"Every monitoring set-up misses things. The question is whether you find out.",
+   o:[{l:"We assume it is complete",s:2},{l:"Somebody forwards us something we did not have",s:3.5},
+      {l:"We spot check now and then",s:5.5},{l:"We check against a second source regularly",s:8}],
+   fix:{work:["online","analysis"],
+        closes:"A monitoring service with a source list you can see, and a person on the account, turns a blind assumption into something you can check.",
+        good:"You can name what is covered, what is not, and when that last changed.",
+        hurts:"If you cannot tell the difference between a quiet week and a week you missed, the reporting you send upward is confident about something nobody has checked."}}),
+
+ Q({id:"lastfound", area:"speed",
+   t:"How did you find out about the last piece of coverage that really mattered?",
+   h:"Think of the most recent one that caused a conversation, good or bad.",
+   o:[{l:"Somebody outside the organisation mentioned it",s:2},{l:"A colleague sent it to me",s:4},
+      {l:"An alert, later the same day",s:6.5},{l:"An alert, within the hour",s:8.5}],
+   fix:{work:["online","social","broad","feed"],
+        closes:"Alerting on the channel it actually broke on, delivered to a phone rather than to a report, moves the moment you find out to the front of the day.",
+        good:"The first person who knows about a story about you works for you.",
+        hurts:"Everything you can do about a story gets cheaper the earlier you know. The response, the correction and the phone call all cost more once it has been repeated."}}),
+ Q({id:"ooh", area:"speed",
+   t:"Evenings, weekends and public holidays. What happens to coverage then?",
+   h:"Broadcast and social do not keep office hours.",
+   o:[{l:"Nothing until the next working day",s:2},{l:"Somebody checks if they remember",s:4},
+      {l:"Alerts reach a phone",s:6.5},{l:"Cover is rostered and somebody owns it",s:8.5}],
+   fix:{work:["broad","social","feed"],
+        closes:"Monitoring that runs continuously and pushes to a phone removes the gap without putting a person on a rota.",
+        good:"A Saturday story is handled on Saturday, by the person whose weekend it was going to ruin anyway.",
+        hurts:"A story that breaks on a Friday evening has the whole weekend to travel before anybody in your organisation reads it."}}),
+
+ Q({id:"compare", area:"proof",
+   t:"If you were asked today how coverage moved this quarter and how you compared with your two closest competitors, how long would the answer take?",
+   h:"With evidence attached, not an impression.",
+   o:[{l:"We could not answer the competitor half at all",s:2},{l:"Several days of work",s:4},
+      {l:"About a day",s:6},{l:"It is a standing report",s:8.5}],
+   fix:{work:["analysis","newsmon"],
+        closes:"Comparative analysis over the same period, run on the same source base for you and for the competitors you name, makes it a report rather than a research project.",
+        good:"The comparison is already written when the question is asked, and it holds up when somebody challenges it.",
+        hurts:"A question that takes days to answer stops being asked, and a communications function that cannot show movement gets budgeted as a cost."}}),
+ Q({id:"tone", area:"proof",
+   t:"How is tone or sentiment decided on your coverage today?",
+   h:"There is no wrong answer here in either direction. Automated scoring and human reading both have a place.",
+   o:[{l:"We do not measure it",s:3},{l:"Somebody skims and forms a view",s:5},
+      {l:"A tool scores it and nobody checks",s:6},{l:"Scored, then checked by a person",s:8.5}],
+   fix:{work:["analysis"],
+        closes:"Analysis reports where each article is read and reported on for tone, sentiment and topic, so the number you present has a person behind it.",
+        good:"Tone is measured the same way every month, and you can show the article behind any figure you quote.",
+        hurts:"An unchecked sentiment score is worse than none, because it gets quoted in a board pack and then falls apart the first time somebody reads the article behind it."}}),
+
+ Q({id:"produce", area:"effort",
+   t:"How does your coverage summary actually get produced?",
+   h:"The one that goes to your team, your client or your executive.",
+   o:[{l:"Built by hand from searches and forwarded emails",s:2},{l:"Exported, then reworked heavily before it can go",s:4},
+      {l:"Mostly generated, with light editing",s:6.5},{l:"It arrives ready to send",s:8.5}],
+   fix:{work:["analysis","feed","newsmon"],
+        closes:"Coverage delivered already grouped and analysed, in the format the summary goes out in, removes the rebuild rather than speeding it up.",
+        good:"The summary is checked before it goes out, not assembled before it goes out.",
+        hurts:"Rebuilding the same report every period is the slowest thing your team does and the easiest place to be wrong in front of somebody who matters."}}),
+ Q({id:"arrive", area:"effort",
+   t:"Where does coverage arrive, and who has to move it from there?",
+   h:"We mean the practical route from the story existing to the right person seeing it.",
+   o:[{l:"A person forwards emails to whoever needs them",s:2},{l:"A shared inbox people check",s:4},
+      {l:"A portal people log into",s:6.5},{l:"It lands in the systems the team already uses",s:8.5}],
+   fix:{work:["feed","online"],
+        closes:"A feed in XML, RSS or HTML puts coverage into the intranet, dashboard or inbox people already have open, so nobody is the router.",
+        good:"Nobody's job is forwarding. Coverage arrives where the work already happens.",
+        hurts:"When one person is the route, coverage stops when they are on leave, and nobody can see what everybody else was sent."}})
+];
+
+var ROUTING = [
+ Q({id:"seat", route:true,
+   t:"Which best describes your seat?",
+   h:"This sets the language the report is written in. It changes no score.",
+   oBy:{
+     inhouse:["Head of communications or corporate affairs","Communications or PR manager","Press office or media relations","Marketing lead who also owns comms"],
+     agency:["Agency owner or partner","Account director","Insights or analysis lead","Client services"],
+     sponsor:["Brand or marketing director","Sponsorship or partnerships lead","Campaign or product marketing","Insights and measurement"]
+   }}),
+ Q({id:"supplier", route:true,
+   t:"What is the arrangement today?",
+   h:"This decides what the report recommends, and whether it tells you to leave things alone.",
+   o:[{l:"No monitoring supplier, we do it ourselves"},{l:"A supplier, and we are not happy with it"},
+      {l:"A supplier, and it works well enough"},{l:"In-house, using tools we pay for"}]}),
+ Q({id:"markets", route:true,
+   t:"How many markets or languages do you need covered?",
+   h:"Coverage that stops at one border is a common and invisible gap.",
+   o:[{l:"One market, one language"},{l:"One market, more than one language"},
+      {l:"A few markets"},{l:"Many markets across regions"}]}),
+ Q({id:"sponsq", route:true,
+   t:"Are you responsible for sponsorship or event visibility?",
+   h:"If not, nothing in the report leans on it.",
+   o:[{l:"Yes, and we report on it"},{l:"Yes, but we do not really measure it"},{l:"No"}]})
+];
+
+var SIZING = [
+ Q({id:"people", size:true,
+   t:"How many people touch media coverage in a typical week?",
+   h:"Anyone who searches for it, checks it, forwards it or writes it up.",
+   o:[{l:"Just me",v:1},{l:"Two or three",v:2.5},{l:"Four to six",v:5},{l:"More than six",v:8}],
+   read:function(v){ return v + (v===1?" person":" people"); }}),
+ Q({id:"hours", size:true,
+   t:"On average, how many hours a week does each of them spend on it?",
+   h:"Finding it, checking it, chasing it and writing it up. Not the deciding, just the assembling.",
+   o:[{l:"Under 2 hours",v:1.5},{l:"2 to 5 hours",v:3.5},{l:"5 to 10 hours",v:7.5},{l:"More than 10 hours",v:12}],
+   read:function(v){ return v + " hours a week each"; }}),
+ Q({id:"rate", size:true, moneyq:true,
+   t:"What does an hour of that person's time cost you, all in?",
+   h:"Salary plus on-costs, as a rough band. You can change this figure later in the report.",
+   read:function(v){ return money(v) + " an hour"; }}),
+ Q({id:"volume", size:true,
+   t:"Roughly how many mentions of your organisation do you receive in a typical month?",
+   h:"Whatever your current set-up shows you. A rough band is all we need.",
+   o:[{l:"Under 50",v:30},{l:"50 to 250",v:150},{l:"250 to 1,000",v:600},{l:"More than 1,000",v:1500}],
+   read:function(v){ return num(v) + " mentions a month"; }})
+];
+
+var GOALQ = Q({id:"goal", goal:true,
+  t:"What is the one outcome you most want from this in the next twelve months?",
+  h:"Every phase of the plan is filtered through this, and it is the one thing that can change the order.",
+  oBy:{
+    inhouse:["Stop finding out about stories from other people","Prove what communications delivered","Cover more markets without adding people","Cut the time spent assembling coverage"],
+    agency:["Stop clients seeing coverage before we do","Show clients what their coverage returned","Take on more clients without more analysts","Cut the time spent building client reports"],
+    sponsor:["Know what a sponsorship actually returned","Prove what campaigns delivered in visibility","Cover more markets without adding people","Cut the time spent assembling coverage"]
+  }});
+
+/* order the flow */
+function flow(){
+  return [ROUTING[0], SCORED[0], SCORED[1], ROUTING[2], SCORED[2], SCORED[3],
+          SCORED[4], SCORED[5], SCORED[6], SCORED[7], ROUTING[1], ROUTING[3],
+          SIZING[0], SIZING[1], SIZING[2], SIZING[3], GOALQ];
+}
+
+/* ============================================================
+   STATE
+   ============================================================ */
+var S = {
+  lane:null, step:0, ans:{}, typed:{}, rateIdx:null, rateManual:null,
+  gate:{}, lever:{recover:40}, started:false, posted:false
+};
+
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function show(id){
+  ["home","quiz","gate","report"].forEach(function(k){ $(k).classList.add("hidden"); });
+  $(id).classList.remove("hidden");
+  window.scrollTo(0,0);
+}
+function goTo(el){ if(el && el.scrollIntoView) el.scrollIntoView({behavior:"smooth",block:"start"}); }
+
+/* ============================================================
+   HOME: currency, lanes, signature
+   ============================================================ */
+function drawCur(){
+  var h="";
+  Object.keys(CURS).forEach(function(k){
+    h+='<button type="button" data-cur="'+k+'" aria-pressed="'+(k===CURKEY)+'">'+k+'</button>';
+  });
+  $("curSel").innerHTML=h;
+  Array.prototype.forEach.call($("curSel").querySelectorAll("button"),function(b){
+    b.onclick=function(){
+      CURKEY=b.getAttribute("data-cur");
+      S.rateManual=null;
+      drawCur();
+      if(!$("report").classList.contains("hidden")) buildReport();
+      else if(!$("quiz").classList.contains("hidden")) drawQ();
+    };
+  });
+}
+
+function drawLanes(){
+  var h="";
+  Object.keys(LANES).forEach(function(k){
+    var L=LANES[k];
+    h+='<button class="lane" data-lane="'+k+'"><b>'+esc(L.name)+'</b><span>'+esc(L.blurb)+'</span>'+
+       '<span class="go">'+esc(L.who)+' \u2192</span></button>';
+  });
+  $("laneGrid").innerHTML=h;
+  Array.prototype.forEach.call($("laneGrid").querySelectorAll(".lane"),function(b){
+    b.onclick=function(){ start(b.getAttribute("data-lane")); };
+  });
+}
+
+var sigOn = {online:true, social:true, print:false, tv:false, radio:false, spons:false};
+function drawSig(){
+  var W=620,rowH=30,top=26,h="";
+  h+='<svg viewBox="0 0 '+W+' '+(top+CHANNELS.length*rowH-4)+'" width="100%" role="img" aria-label="Illustration of coverage channels and which are being watched" style="max-height:280px">';
+  h+='<text x="0" y="12" fill="#9DB6F0" font-size="10.5" font-weight="700" letter-spacing="1.6">CHANNEL</text>';
+  h+='<text x="172" y="12" fill="#9DB6F0" font-size="10.5" font-weight="700" letter-spacing="1.6">WHAT WAS SAID ABOUT YOU THIS WEEK</text>';
+  h+='<text x="'+(W-4)+'" y="12" text-anchor="end" fill="#9DB6F0" font-size="10.5" font-weight="700" letter-spacing="1.6">SHARE</text>';
+  CHANNELS.forEach(function(c,i){
+    var y=top+i*rowH, on=sigOn[c.id];
+    h+='<g class="chan-btn" role="button" tabindex="0" data-ch="'+c.id+'" aria-pressed="'+on+'" aria-label="'+esc(c.name)+', '+(on?"watched":"not watched")+'">';
+    h+='<rect x="0" y="'+(y-13)+'" width="'+W+'" height="26" rx="6" fill="'+(on?"rgba(143,176,255,.13)":"rgba(255,255,255,.03)")+'"/>';
+    h+='<circle cx="10" cy="'+y+'" r="4.5" fill="'+(on?"#8FB0FF":"none")+'" stroke="'+(on?"#8FB0FF":"#6B80B5")+'" stroke-width="1.6"/>';
+    h+='<text x="22" y="'+(y+4)+'" fill="'+(on?"#FFFFFF":"#93A6CE")+'" font-size="12.5" font-weight="'+(on?"700":"400")+'">'+esc(c.name)+'</text>';
+    var n=Math.max(3,Math.round(c.share/2.2));
+    for(var d=0;d<n;d++){
+      var x=174+d*((W-238)/Math.max(1,n-1));
+      h+='<circle class="'+(on?"blip-on":"")+'" cx="'+x.toFixed(1)+'" cy="'+y+'" r="'+(on?4:3)+'" fill="'+(on?"#4C7BF5":"none")+'" stroke="'+(on?"none":"#5C6E9B")+'" stroke-width="1.3" style="animation-delay:'+(d*0.12).toFixed(2)+'s"/>';
+    }
+    h+='<text x="'+(W-4)+'" y="'+(y+4)+'" text-anchor="end" fill="'+(on?"#FFFFFF":"#93A6CE")+'" font-size="12" font-weight="700">'+c.share+'%</text>';
+    h+='</g>';
+  });
+  h+='<g class="sweep"><rect x="166" y="'+(top-15)+'" width="2" height="'+(CHANNELS.length*rowH-4)+'" fill="#8FB0FF" opacity=".5"/></g>';
+  h+='</svg>';
+  $("sigSvgHolder").innerHTML=h;
+  var pct=0,off=[];
+  CHANNELS.forEach(function(c){ if(sigOn[c.id]) pct+=c.share; else off.push(c.name.toLowerCase()); });
+  $("sigLive").innerHTML="On this setting you would see <b>"+pct+"%</b> of what was said about you.";
+  $("sigSub").textContent = off.length
+    ? "Going past unseen: "+off.join(", ")+". The shares are an illustration of a typical mix, not a measurement of yours."
+    : "Every channel watched. The shares are an illustration of a typical mix, not a measurement of yours.";
+  Array.prototype.forEach.call($("sigSvgHolder").querySelectorAll(".chan-btn"),function(g){
+    var id=g.getAttribute("data-ch");
+    g.onclick=function(){ sigOn[id]=!sigOn[id]; drawSig(); };
+    g.onkeydown=function(e){ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); sigOn[id]=!sigOn[id]; drawSig(); } };
+  });
+}
+
+/* ============================================================
+   FLOW
+   ============================================================ */
+function start(lane){
+  S.lane=lane; S.step=0; S.started=true;
+  show("quiz"); drawQ();
+}
+function optionsFor(q){
+  if(q.oBy) return q.oBy[S.lane].map(function(l){ return {l:l}; });
+  if(q.moneyq) return cur().rate.map(function(v,i){ return {l:"About "+money(v)+" an hour", v:v, idx:i}; });
+  return q.o;
+}
+function drawQ(){
+  var F=flow(), q=F[S.step];
+  $("progBar").style.width = Math.round((S.step)/F.length*100)+"%";
+  $("qCount").textContent = "Question "+(S.step+1)+" of "+F.length;
+  $("qLane").textContent = LANES[S.lane].name;
+  var opts=optionsFor(q), cursel=S.ans[q.id];
+  var h='<div class="kick">'+(q.size?"Your figures":(q.route?"Setting the lens":(q.goal?"The one that shapes the plan":AREAS[q.area].name)))+'</div>';
+  h+='<h2>'+esc(q.t)+'</h2><p class="qhelp">'+esc(q.h)+'</p>';
+  opts.forEach(function(o,i){
+    h+='<button class="opt" data-i="'+i+'" aria-pressed="'+(cursel&&cursel.l===o.l)+'">'+esc(o.l)+'</button>';
+  });
+  h+='<div class="own"><label for="ownBox">Or answer in your own words</label>'+
+     '<textarea id="ownBox" placeholder="Type it however you would say it">'+esc(S.typed[q.id]||"")+'</textarea>'+
+     '<div class="row"><button class="btn alt sm hidden" id="micBtn" type="button">Speak your answer</button>'+
+     '<span class="muted">Typed answers are quoted word for word in the report and shape what it says. '+
+     (q.size&&q.moneyq?"For this one, include a figure and we will use it as your number."
+      :(q.size?"For this one, include a number so it can be used in the arithmetic."
+      :"They never change a score, because a score needs something comparable."))+'</span></div></div>';
+  if(S.err) h+='<div class="err">'+esc(S.err)+'</div>';
+  h+='<div class="qnav"><button class="btn alt" id="qBack">Back</button><button class="btn" id="qNext">'+
+     (S.step===F.length-1?"See my scores":"Next")+'</button></div>';
+  $("qCard").innerHTML=h; S.err=null;
+
+  Array.prototype.forEach.call($("qCard").querySelectorAll(".opt"),function(b){
+    b.onclick=function(){
+      var o=opts[Number(b.getAttribute("data-i"))];
+      S.ans[q.id]={l:o.l, s:(o.s!=null?o.s:null), v:(o.v!=null?o.v:null)};
+      if(q.moneyq){ S.rateIdx=o.idx; S.rateManual=null; }
+      next();
+    };
+  });
+  $("qBack").onclick=function(){
+    S.typed[q.id]=$("ownBox").value;
+    if(S.step===0){ show("home"); } else { S.step--; drawQ(); }
+  };
+  $("qNext").onclick=function(){ next(); };
+  var mic=$("micBtn"), SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(SR){
+    mic.classList.remove("hidden");
+    mic.onclick=function(){
+      var r=new SR(); r.lang="en-GB";
+      r.onresult=function(e){ $("ownBox").value=($("ownBox").value+" "+e.results[0][0].transcript).trim(); };
+      try{ r.start(); mic.textContent="Listening\u2026"; r.onend=function(){ mic.textContent="Speak your answer"; }; }catch(err){}
+    };
+  }
+}
+function next(){
+  var F=flow(), q=F[S.step], box=$("ownBox");
+  if(box) S.typed[q.id]=box.value.trim();
+  var typed=S.typed[q.id];
+  if(!S.ans[q.id] && !typed){ S.err="Pick an option, or type your own answer. Either is fine."; drawQ(); return; }
+  if(q.moneyq && !S.ans[q.id] && typed && !/\d/.test(typed)){
+    S.err="Your own words are welcome here, but this one becomes a money figure, so it needs a number in it."; drawQ(); return;
+  }
+  if(q.size && !q.moneyq && !S.ans[q.id] && typed && !/\d/.test(typed)){
+    S.err="This answer feeds the arithmetic, so it needs a number in it, or pick one of the bands above."; drawQ(); return;
+  }
+  if(S.step===F.length-1){ show("gate"); return; }
+  S.step++; drawQ();
+}
+
+/* gate */
+$("gateBack").onclick=function(){ show("quiz"); drawQ(); };
+$("gateGo").onclick=function(){
+  var f=$("gFirst").value.trim(), l=$("gLast").value.trim(), e=$("gEmail").value.trim(), c=$("gCo").value.trim();
+  var tapped=0; SCORED.forEach(function(q){ if(S.ans[q.id]) tapped++; });
+  if(!f||!l||!e||!c){ $("gateErr").innerHTML='<div class="err">All four are needed. The report is written to your name and your organisation throughout.</div>'; return; }
+  if(!/.+@.+\..+/.test(e)){ $("gateErr").innerHTML='<div class="err">That email address does not look complete.</div>'; return; }
+  if(tapped===0){ $("gateErr").innerHTML='<div class="err">Every scored question was answered in your own words. Those are quoted in the report but never scored, so there is nothing to score yet. Go back and tap at least one option.</div>'; return; }
+  S.gate={first:f,last:l,email:e,co:c};
+  buildReport();
+};
+
+/* ============================================================
+   SCORING
+   ============================================================ */
+function rateVal(){
+  if(S.rateManual!=null) return S.rateManual;
+  if(S.rateIdx!=null) return cur().rate[S.rateIdx];
+  var t=S.typed.rate; if(t){ var m=t.replace(/[, ]/g,"").match(/\d+(\.\d+)?/); if(m) return Number(m[0]); }
+  return cur().rate[1];
+}
+function sizeVal(id){
+  var a=S.ans[id];
+  if(a && a.v!=null) return a.v;
+  var t=S.typed[id]; if(t){ var m=t.replace(/[, ]/g,"").match(/\d+(\.\d+)?/); if(m) return Number(m[0]); }
+  var q=SIZING.filter(function(x){return x.id===id;})[0];
+  return q.o?q.o[1].v:0;
+}
+function calc(){
+  var areas={}, gaps=[];
+  Object.keys(AREAS).forEach(function(k){ areas[k]={key:k,name:AREAS[k].name,rows:[],score:0,est:false}; });
+  SCORED.forEach(function(q){
+    var a=S.ans[q.id];
+    if(a && a.s!=null){
+      areas[q.area].rows.push({q:q, label:a.l, score:a.s, typed:S.typed[q.id]||""});
+    } else {
+      areas[q.area].est=true;
+      areas[q.area].rows.push({q:q, label:null, score:null, typed:S.typed[q.id]||""});
+    }
+  });
+  var scored=[];
+  Object.keys(areas).forEach(function(k){
+    var r=areas[k].rows.filter(function(x){ return x.score!=null; });
+    if(r.length){ areas[k].score = r.reduce(function(s,x){return s+x.score;},0)/r.length; scored.push(areas[k].score); }
+  });
+  var avgAll = scored.length ? scored.reduce(function(a,b){return a+b;},0)/scored.length : 5;
+  Object.keys(areas).forEach(function(k){ if(!areas[k].rows.some(function(x){return x.score!=null;})){ areas[k].score=avgAll; areas[k].approx=true; } });
+
+  var list=Object.keys(areas).map(function(k){return areas[k];});
+  var weakest=list.slice().sort(function(a,b){return a.score-b.score;})[0];
+  var overall=list.reduce(function(s,a){return s+a.score;},0)/list.length;
+
+  list.forEach(function(a){
+    a.rows.forEach(function(r){
+      if(r.score!=null && r.score<6.5) gaps.push({area:a, row:r, sev:(r.score<4?"High":"Medium")});
+    });
+  });
+  gaps.sort(function(x,y){ return x.row.score-y.row.score; });
+
+  var people=sizeVal("people"), hrs=sizeVal("hours"), rate=rateVal(), vol=sizeVal("volume");
+  var hoursYear = people*hrs*46;
+  var cost = hoursYear*rate;
+
+  var chan=S.ans.chan?S.ans.chan.l:null;
+  var covered = chan==="Online news only"?1 : chan==="Online news and social media"?2 : chan==="Online, social and print"?3 : chan==="All of it, including TV and radio"?5 : 2;
+  if(S.ans.sponsq && S.ans.sponsq.l==="Yes, and we report on it") covered=Math.min(6,covered+1);
+  var uncovered = 6-covered;
+
+  return {areas:list, weakest:weakest, overall:overall, gaps:gaps,
+          people:people, hrs:hrs, rate:rate, vol:vol, hoursYear:hoursYear, cost:cost,
+          covered:covered, uncovered:uncovered};
+}
+
+/* ordering rule: area holding the single worst answer, then next, with a stated goal exception */
+function moveOrder(C){
+  var byArea={};
+  C.areas.forEach(function(a){
+    var worst=null;
+    a.rows.forEach(function(r){ if(r.score!=null && (worst===null||r.score<worst)) worst=r.score; });
+    byArea[a.key]={area:a, worst:(worst===null?a.score:worst)};
+  });
+  var ord=Object.keys(byArea).map(function(k){return byArea[k];}).sort(function(x,y){return x.worst-y.worst;});
+  var goal=S.ans.goal?S.ans.goal.l:(S.typed.goal||"");
+  var promote=null;
+  if(/market|more clients|without adding people|without more analysts/i.test(goal)) promote="reach";
+  else if(/finding out|before we do|first/i.test(goal)) promote="speed";
+  else if(/prove|returned|delivered|actually returned/i.test(goal)) promote="proof";
+  else if(/time spent|cut the time/i.test(goal)) promote="effort";
+  var promoted=false;
+  if(promote && ord[0].area.key!==promote){
+    var idx=-1; ord.forEach(function(o,i){ if(o.area.key===promote) idx=i; });
+    if(idx>0){ var it=ord.splice(idx,1)[0]; ord.unshift(it); promoted=true; }
+  }
+  return {ord:ord, promoted:promoted, promote:promote, goal:goal};
+}
+
+var MOVES = {
+  reach:{title:"Cover the channels nobody is watching", mods:["print","broad","social","online"],
+    first:"Until the unwatched channels are covered, every other score in this report is measuring a partial picture.",
+    why:"Everything downstream is limited by what reaches you in the first place. A gap here makes every other area look better than it is.",
+    phase:"Put the unwatched channels on a defined list of terms and count what comes back that you did not already have. That count is the before and after.",
+    later:"Widening the channel list is easier once somebody owns the term list and the delivery route, which is why it sits here rather than being dropped."},
+  speed:{title:"Move the moment you find out to the front of the day", mods:["online","social","broad","feed"],
+    first:"How quickly you know is what people outside your organisation notice, and the thing nobody thanks you for when it goes well.",
+    why:"The cost of handling a story falls the earlier you see it, and this is the area you are judged on without anybody saying so.",
+    phase:"Move alerting onto the channel stories actually break on, delivered to a phone rather than to a report, and cover evenings and weekends.",
+    later:"Alerting can be tightened at any point once the channels are covered, so it follows the ninety days without holding anything else up."},
+  proof:{title:"Make the comparison and the tone a standing report", mods:["analysis","newsmon"],
+    first:"This is the area that decides whether your work is read as spend or as something that moved a number.",
+    why:"Comparison and tone are what turn coverage into an argument, and neither can be produced quickly by hand.",
+    phase:"Set the comparison and the tone report up once, on the competitors you name, so the answer exists before the question is asked.",
+    later:"The comparison is worth building once the coverage feeding it is complete, which is why it sits behind the earlier phases."},
+  effort:{title:"Stop rebuilding the summary by hand", mods:["analysis","feed"],
+    first:"This is the one your team feels immediately, and the easiest to measure before and after.",
+    why:"Rebuilding the same summary every period is the slowest thing the team does and the easiest place to be wrong in public.",
+    phase:"Change how coverage arrives and how the summary is produced, then measure the hours against the Part 2 figure.",
+    later:"Changing how the summary is produced lands better once the coverage feeding it has settled, so it follows the ninety days."}
+};
+
+/* ============================================================
+   REPORT
+   ============================================================ */
+function modPills(keys){
+  return keys.map(function(k){ return '<span class="pill p-bl">'+esc(MODULES[k].n)+'</span>'; }).join(" ");
+}
+var LOGO=(document.querySelector(".brand .logo")||{}).src||"";
+function buildReport(){
+  var C=calc(), M=moveOrder(C), L=LANES[S.lane];
+  var band=bandFor(C.weakest.score), bandIdx=BANDS.indexOf(band);
+  var name=S.gate.first?(S.gate.first+" "+S.gate.last):"you";
+  var co=S.gate.co||"your organisation";
+  var today=new Date().toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"});
+  var rec=S.lever.recover/100;
+  var h="";
+
+  /* --- header --- */
+  h+='<div class="rep-head"><div class="narrow">';
+  h+='<div class="rep-logo"><img src="'+LOGO+'" alt="Novus Group"></div>';
+  h+='<div class="kick">Novus Group \u00b7 The Coverage Gap Check</div>';
+  h+='<h1>What you are not seeing, and what seeing it by hand costs</h1>';
+  h+='<p class="sub">Prepared for '+esc(name)+' at '+esc(co)+' \u00b7 '+esc(L.name)+' \u00b7 '+today+'</p>';
+  h+='<div style="margin-top:22px"><div class="verdict-num">'+C.weakest.score.toFixed(1)+'<span style="font-size:.3em;font-weight:700;letter-spacing:.14em;color:#9DB6F0"> OF 10 \u00b7 YOUR WEAKEST OF FOUR AREAS</span></div>';
+  h+='<div class="verdict-word">'+esc(band.name)+'</div>';
+  h+='<p class="sub" style="margin-top:8px;max-width:620px">'+esc(band.name)+' means: '+esc(band.mean)+' Your weakest area is '+esc(C.weakest.name)+' at '+C.weakest.score.toFixed(1)+' of 10, and the verdict follows that number rather than the average, because what you cannot see sets the limit on everything else.</p></div>';
+  h+='<div class="bands">';
+  BANDS.forEach(function(b,i){
+    h+='<div class="band'+(i===bandIdx?" here":"")+'"><div class="b-r">'+(i===bandIdx?"YOU ARE HERE \u00b7 "+C.weakest.score.toFixed(1):bandRange(i))+'</div>'+
+       '<div class="b-n">'+esc(b.name)+'</div><div class="b-m">'+esc(b.mean)+'</div></div>';
+  });
+  h+='</div>';
+  h+='<p class="sub" style="margin-top:12px">All four bands are shown, each with what it means rather than just its range, and your place is marked. Set by your weakest area, never by your average. Who tends to sit in each band, and how far you are from the next one up, is inside Part 1.</p>';
+  h+='</div></div>';
+
+  h+='<div class="narrow" style="padding-bottom:60px">';
+
+  /* --- walkthrough --- */
+  h+='<div class="sec"><div class="kick">Twelve minute walkthrough</div>';
+  h+='<h2>Short on time, or reading this with somebody else?</h2>';
+  h+='<p class="lead">Five stops, in the order the conversation usually runs. Nothing is hidden or removed, this is just a path through it.</p>';
+  var stops=[["The verdict","3 min","p1"],["What it costs","3 min","p2"],["Every gap, and its fix","4 min","p3"],["The first 90 days","2 min","p4"],["Where every answer went","1 min","p5"]];
+  h+='<div class="walk">';
+  stops.forEach(function(s,i){ h+='<button class="stop" data-go="'+s[2]+'"><span class="n">'+(i+1)+'</span><b>'+s[0]+'</b><span class="m">'+s[1]+'</span></button>'; });
+  h+='</div>';
+  h+='<p class="muted" style="margin-top:14px">Every part opens with one plain sentence saying what it is and what it works at, so you can drop in anywhere and still know what you are looking at.</p>';
+  h+='<div class="card" style="margin-top:14px"><b>What this check is, in one line.</b> Novus Group monitors print, TV, radio, online and social media for mentions of your organisation and reads that coverage for tone and topic. This check scores how much of it reaches you, how quickly, and how much of the work around it your people are doing by hand. It prices only the last part, using only figures you gave us, and names the part of Novus accountable for closing each gap. It is a free check, not a trial and not a media report.</div>';
+  h+='<p class="muted" style="margin-top:10px">'+esc(honestFlow())+'</p>';
+  h+='</div>';
+
+  /* ================= PART 1 ================= */
+  h+='<div class="sec" id="p1"><div class="kick">Part 1 \u00b7 The diagnosis</div>';
+  h+='<h2>Where the coverage is actually going</h2>';
+  h+='<p class="lead">Four areas, each scored 1 to 10 from the answers you tapped. This part works at area level. Part 3 goes down to the individual answer. The verdict follows your weakest area rather than the average, because coverage you never see cannot be averaged away by the parts that work.</p>';
+
+  h+='<div class="fifteen" style="margin-top:16px"><h4>Your diagnosis in 15 seconds</h4><ul>';
+  h+='<li>Assembling coverage by hand costs an estimated <b>'+money(C.cost)+' a year</b>, worked out from your own figures. The arithmetic is printed in Part 2 and every input in it is adjustable.</li>';
+  h+='<li><b>'+C.uncovered+' of the 6 channels</b> Novus covers are not being watched for you today, so anything said about you there does not reach you at all.</li>';
+  h+='<li>Your weakest of four areas is <b>'+esc(C.weakest.name)+' at '+C.weakest.score.toFixed(1)+' of 10</b>, which lands in '+esc(band.name)+': '+esc(band.mean)+'</li>';
+  h+='<li><b>'+C.gaps.length+' gap'+(C.gaps.length===1?"":"s")+' found</b>, each one named, quoted and matched to its fix in Part 3.</li>';
+  h+='<li>Everything below is filtered through the outcome you picked: <b>'+esc(M.goal||"not stated")+'</b></li>';
+  h+='</ul></div>';
+
+  h+='<h3>The numbers behind that verdict, one line each</h3>';
+  h+='<div class="tiles">';
+  h+=tile("Coverage admin cost of standing still", money(C.cost), "A year, from your own figures. Not a Novus price and not a quote.");
+  h+=tile("Channels not watched for you", C.uncovered+" of 6", "Print, TV, radio, online, social and sponsorship. Defined in the appendix.");
+  h+=tile("Overall coverage score", Math.round(C.overall*10)+"%", "The average of your four area scores. 70% and above is strong. The verdict does not use this.");
+  h+=tile("Weakest area against reference", (C.weakest.score-6).toFixed(1)+" pts", "Against a stated planning value of 6.0 of 10. A planning value, not a measured industry survey.");
+  h+=tile("Gaps found", String(C.gaps.length), "Answers that scored under 6.5 of 10. Every one is named and fixed in Part 3.");
+  h+=tile("Hours a year on coverage admin", num(C.hoursYear), "Across your whole team, on the work around the coverage rather than on the coverage itself.");
+  h+='</div>';
+
+  h+='<h3>Where you sit, and who else is there</h3>';
+  h+='<p class="lead">The same four bands as the strip at the top, with who tends to sit in each one and the distance to the band above. Set by your weakest area. A 10 does not exist. The gap to 10 is the gap the plan in Part 4 sets out to close.</p>';
+  BANDS.forEach(function(b,i){
+    var here=i===bandIdx;
+    h+='<div class="card" style="margin-bottom:8px;'+(here?"border-color:var(--blue);background:var(--blue-l)":"")+'">'+
+       '<div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><b>'+esc(b.name)+'</b>'+
+       '<span class="pill '+(here?"p-bl":"")+'" style="'+(here?"":"background:var(--wash);color:var(--grey)")+'">'+(here?"You are here \u00b7 "+C.weakest.score.toFixed(1):bandRange(i))+'</span></div>'+
+       '<div class="muted" style="margin-top:5px">'+esc(b.who)+'</div>';
+    if(i===bandIdx-1){
+      h+='<div style="margin-top:6px;font-size:13.5px;font-weight:700;color:var(--blue-d)">The next rung up. You are '+(b.min-C.weakest.score).toFixed(1)+' points on '+esc(C.weakest.name)+' from here.</div>';
+    }
+    h+='</div>';
+  });
+
+  h+='<h3>The four areas, each scored from your own answers</h3>';
+  h+='<p class="lead">Each area runs 1 to 10 and says what a 1 and a 10 look like, so the number has something to mean. Under each one, every answer that fed it is shown as its own scored row, so nothing is averaged out of sight. The shaded band on each bar marks 4 to 7, which is where most teams land.</p>';
+  var anyEst=C.areas.some(function(a){return a.approx;});
+  if(anyEst) h+='<p class="muted">One or more areas were answered only in your own words. Those are marked with an approximate sign and estimated from your other areas, because a typed answer is quoted, never scored.</p>';
+  C.areas.forEach(function(a){
+    var meta=AREAS[a.key];
+    h+='<div class="area"><div class="area-top"><div><h4>'+esc(a.name)+(a===C.weakest?' <span class="pill p-hi">Weakest</span>':'')+'</h4>'+
+       '<div class="muted">'+esc(meta.what)+'</div></div>'+
+       '<div class="score-big">'+(a.approx?"\u2248 ":"")+a.score.toFixed(1)+' <span style="font-size:13px;color:var(--grey);font-weight:600">of 10</span></div></div>';
+    h+='<div class="bar"><span class="shade"></span><i style="width:'+(a.score*10)+'%"></i></div>';
+    h+='<div class="anchor"><b>1 looks like:</b> '+esc(meta.one)+'</div><div class="anchor"><b>10 looks like:</b> '+esc(meta.ten)+'</div>';
+    a.rows.forEach(function(r){
+      h+='<div class="qrow"><div><div class="q">'+esc(r.q.t)+'</div>'+
+         '<div class="a">'+(r.label?"from your answer: \u201c"+esc(r.label)+"\u201d":"answered in your own words, quoted in Part 5 and not scored")+'</div></div>'+
+         '<div class="s">'+(r.score!=null?r.score.toFixed(1):"\u2014")+'</div></div>';
+    });
+    h+='</div>';
+  });
+
+  h+='<h3>Painkiller or vitamin</h3>';
+  h+='<div class="card"><p><b>Is this costing you now, or is it insurance for later?</b></p><ul class="bul">'+
+     '<li><b>Painkiller:</b> an active weakness spending money or time every month. Fixing it removes a cost you are already paying.</li>'+
+     '<li><b>Vitamin:</b> nothing is failing. The work strengthens a position that is already sound. Insurance for later.</li></ul>'+
+     '<p style="margin-bottom:0">The printed rule: a weakest area of 5 or below is a painkiller, above 5 is a vitamin. Yours is <b>'+(C.weakest.score<=5?"a painkiller":"a vitamin")+'</b>, because '+esc(C.weakest.name)+' sits at '+C.weakest.score.toFixed(1)+'.</p></div>';
+
+  var first=M.ord[0], fm=MOVES[first.area.key];
+  h+='<h3>Your first move</h3>';
+  h+='<div class="card" style="border-color:var(--blue);background:var(--blue-l)"><div class="kick">Start here</div>'+
+     '<h4>'+esc(fm.title)+'</h4><p style="margin-bottom:6px">'+esc(fm.first)+'</p>'+
+     '<p class="muted" style="margin-bottom:0">'+(M.promoted
+       ? 'This is not the area holding your single worst answer. It is here because the outcome you picked is served directly by '+esc(first.area.name)+', and that promotion is stated rather than hidden. Your weakest area, '+esc(C.weakest.name)+', is next in the order.'
+       : 'This is the area holding your single worst answer. The full order, and the one line rule behind it, is at the end of Part 3.')+'</p></div>';
+
+  var sup=S.ans.supplier?S.ans.supplier.l:"";
+  if(sup==="A supplier, and it works well enough"){
+    h+='<div class="card" style="margin-top:12px;border-color:#C8D6F6"><b>And the honest part.</b> You told us your current supplier works well enough. Nothing in this report is an argument for switching on principle. If your scores are strong, the right answer is to leave it alone, and we would rather write that than sell around it. Where the scores are weak, the useful test is a parallel run rather than a change: monitor the same terms with both for two weeks and compare what each one caught. If nothing was missed, you have your answer and it cost you nothing.</div>';
+  } else if(sup==="No monitoring supplier, we do it ourselves"){
+    h+='<div class="card" style="margin-top:12px;border-color:#C8D6F6"><b>And the honest part.</b> With no supplier in place, the figure in Part 2 is the whole of what you are currently spending on this, and it is being spent in your own people\u2019s time rather than on an invoice. That is the comparison worth making, and it is the only one this report makes.</div>';
+  }
+  h+='<p class="muted" style="margin-top:16px">That is the diagnosis. Next: what standing still costs.</p></div>';
+
+  /* ================= PART 2 ================= */
+  var pq=SIZING[0], hq=SIZING[1], vq=SIZING[3];
+  h+='<div class="sec" id="p2"><div class="kick">Part 2 \u00b7 The cost</div>';
+  h+='<h2>What assembling it by hand costs</h2>';
+  h+='<p class="lead">This part works in hours and money, and only on the three figures you gave us. Nothing here is invented, nothing here is a Novus price, and every step of the sum is printed so you can check it or change it.</p>';
+  h+='<div class="work"><h4>The number, and exactly where it came from</h4>';
+  h+='<div class="l">We asked how many people touch coverage \u00b7 you answered \u201c'+esc(S.ans.people?S.ans.people.l:S.typed.people)+'\u201d \u00b7 read as '+pq.read(C.people)+'</div>';
+  h+='<div class="l">We asked how many hours a week each \u00b7 you answered \u201c'+esc(S.ans.hours?S.ans.hours.l:S.typed.hours)+'\u201d \u00b7 read as '+hq.read(C.hrs)+'</div>';
+  h+='<div class="l">We asked what an hour costs \u00b7 you answered \u201c'+esc(S.ans.rate?S.ans.rate.l:S.typed.rate)+'\u201d \u00b7 read as '+money(C.rate)+' an hour</div>';
+  h+='<div class="rule" style="margin:12px 0"></div>';
+  h+='<div class="l"><b>Hours a year:</b> '+C.people+' people \u00d7 '+C.hrs+' hours \u00d7 46 working weeks = '+num(C.hoursYear)+' hours</div>';
+  h+='<div class="l"><b>Cost a year:</b> '+num(C.hoursYear)+' hours \u00d7 '+money(C.rate)+' = '+money(C.cost)+'</div>';
+  h+='<p class="muted" style="margin:10px 0 0">46 weeks rather than 52, so leave and public holidays are not being billed as working time.</p></div>';
+  h+='<div class="big-money">'+money(C.cost)+'</div>';
+  h+='<p class="lead">A year, on the current way of working. Your figures, our arithmetic, no guarantees.</p>';
+  h+='<div class="card"><b>Why there is one number here and not a range.</b> You answered in bands. Rather than multiply the bottom of three bands together and then the top of three, which produces a spread so wide it stops meaning anything, we take the middle of each band and print what we read it as. If a middle is wrong for you, move it below and everything on this page follows.</div>';
+
+  h+='<h3>Your figures, adjustable</h3>';
+  h+='<p class="lead">Move any of these and the cost, the phase figures and the chart in Part 4 all update. Nothing is saved, and a downloaded copy keeps whatever you set here.</p>';
+  h+=lever("lvPeople","People who touch coverage","How many of your team it actually involves",1,15,0.5,C.people,C.people+" people");
+  h+=lever("lvHours","Hours a week each","Finding, checking, chasing and writing up",0.5,25,0.5,C.hrs,C.hrs+" hours");
+  h+=lever("lvRate","Cost of an hour, all in","Salary plus on-costs",Math.round(cur().rate[0]/3),Math.round(cur().rate[3]*2),Math.max(1,Math.round(cur().rate[0]/20)),C.rate,money(C.rate));
+  h+='<p class="muted">One honest note on the currency switch at the top of the page. Each currency has its own bands set at local levels. Nothing is converted at an exchange rate, so check the hourly figure is right for the currency you are in.</p>';
+  h+='<div class="tiles" style="margin-top:14px">';
+  h+=tile("Every month it continues", money(C.cost/12), "Each month nothing changes spends it again.");
+  h+=tile("Per person, per year", money(C.cost/Math.max(1,C.people)), "What one person\u2019s share of this comes to.");
+  h+=tile("Working weeks a year of one person", (C.hoursYear/(37.5)).toFixed(1), "At 37.5 hours a week, that is what the total adds up to.");
+  h+='</div>';
+
+  h+='<h3>The figure we will not put money against</h3>';
+  h+='<div class="card"><p>You told us you see around <b>'+num(C.vol)+' mentions a month</b>, which is <b>'+num(C.vol*12)+' a year</b>. That is a count, and it stays a count.</p>'+
+     '<p>The industry has a habit of turning a mention into a currency figure. We are not going to, because doing it honestly needs three things you did not give us and we will not guess: what a mention is worth to your commercial pipeline, how much of your audience actually saw it, and what share of any resulting behaviour it caused rather than accompanied.</p>'+
+     '<p style="margin-bottom:0">So the money in this report covers only the admin time you priced yourself. The volume sits beside it as a volume.</p></div>';
+
+  h+='<h3>What is deliberately not in that number</h3>';
+  h+='<p class="lead">All of the following are real. None of them is in the figure above, because you did not price them and we are not going to invent them for you.</p><ul class="bul">';
+  h+='<li>A story you found out about a day late, and what that day cost in the response.</li>';
+  h+='<li>Coverage on a channel nobody watches, which by definition nobody has counted.</li>';
+  h+='<li>Executive time spent reading forwarded links that were never going to matter.</li>';
+  h+='<li>A competitor move noticed a month after it happened.</li>';
+  h+='<li>'+(S.lane==="agency"?"A client lost over reporting quality rather than over the work itself.":"A budget conversation lost because the comparison was not there when it was asked for.")+'</li></ul>';
+  h+='<p class="muted">Next: every gap behind that number, and what closes each one.</p></div>';
+
+  /* ================= PART 3 ================= */
+  h+='<div class="sec" id="p3"><div class="kick">Part 3 \u00b7 The fix map</div>';
+  h+='<h2>Every gap, and the thing that closes it</h2>';
+  h+='<p class="lead">This part works at answer level: one card for every single answer that scored under 6.5, worst first, each in exactly the same format. Part 1 works at area level, which is what stops these reading as the same list twice. Then the order to do them in. No packages and no price list anywhere, because the shape of anything beyond this is a conversation, not a number on a web page.</p>';
+
+  h+='<h3>The parts of Novus doing the work</h3>';
+  h+='<p class="lead">Every fix below names one or more of these, so accountability is never vague. None of them carries a price in this report.</p>';
+  h+='<div class="grid2">';
+  Object.keys(MODULES).forEach(function(k){ h+='<div class="mod"><b>'+esc(MODULES[k].n)+'</b><span>'+esc(MODULES[k].d)+'</span></div>'; });
+  h+='</div>';
+
+  h+='<h3>Two honest caveats before the map</h3>';
+  var spons=S.ans.sponsq?S.ans.sponsq.l:"No";
+  h+='<div class="card" style="margin-bottom:10px"><b>1. Sponsorship.</b> '+(spons==="No"
+    ? "You told us this is not yours, so nothing below leans on it. It exists in the platform and it is usually the reason a marketing team ends up buying monitoring, which is the only reason it is mentioned at all."
+    : (spons==="Yes, but we do not really measure it"
+      ? "You told us you own it but do not really measure it. That is the most common answer to this question, and it is why Sponsorship Monitoring appears in the map below rather than as an upsell at the end."
+      : "You told us you report on it, so Sponsorship Monitoring is treated as live in the map below rather than as something to introduce."))+'</div>';
+  h+='<div class="card"><b>2. Where AI sits, and where it does not.</b> Broadcast is transcribed by speech to text quoted at up to 95% accuracy, which is what makes TV and radio monitoring possible at all. Analysis is different: each article is read by a person and reported on for tone, sentiment and topic. This report does not claim automated sentiment as the answer, because an unchecked score is the thing that falls apart in the room it gets quoted in.</div>';
+
+  h+='<h3>Every gap, in your own words \u00b7 '+C.gaps.length+' found</h3>';
+  h+='<p class="lead">What counts as a gap, and how these are ordered. Every scoring answer that came in under 6.5 of 10 is a gap. Under 4 is High severity, 4 to 6.5 is Medium, and they run worst first. Every gap gets the same card: no gap gets a shorter version than another, because if it was worth flagging it is worth naming the fix and who owns it. It is a directional list to prioritise a conversation, not a substitute for somebody spending a day with your team.</p>';
+  if(!C.gaps.length){
+    h+='<div class="card">No answer came in under 6.5, which is rare and worth saying plainly rather than dressing up. On the answers you gave, there is no gap here worth selling you anything for. The useful next step is the comparison in Part 4, not a purchase.</div>';
+  }
+  C.gaps.forEach(function(g,i){
+    var f=g.row.q.fix;
+    h+='<div class="gap"><div class="gap-h"><div class="lft"><span class="n">Gap '+(i+1)+' of '+C.gaps.length+'</span>'+
+       '<span class="pill p-bl">'+esc(g.area.name)+'</span>'+
+       '<span class="pill '+(g.sev==="High"?"p-hi":"p-md")+'">'+g.sev+' severity</span></div>'+
+       '<div class="n">This answer scored '+g.row.score.toFixed(1)+'</div></div>';
+    h+='<div class="gap-b"><div class="gap-c"><h5>What you told us</h5><dl class="dl">'+
+       '<dt>Your answer</dt><dd>\u201c'+esc(g.row.label)+'\u201d</dd>'+
+       '<dt>In answer to</dt><dd>'+esc(g.row.q.t)+'</dd>'+
+       '<dt>Flagged in</dt><dd>'+esc(g.area.name)+', Part 1, scoring '+g.area.score.toFixed(1)+' of 10</dd>'+
+       '<dt>Severity, and why</dt><dd>'+g.sev+', because it came in '+(g.sev==="High"?"under 4":"between 4 and 6.5")+'.</dd>'+
+       '<dt>Why it hurts</dt><dd>'+esc(f.hurts)+'</dd>'+
+       (g.row.typed?'<dt>Your own words</dt><dd>\u201c'+esc(g.row.typed)+'\u201d</dd>':'')+
+       '</dl></div>';
+    h+='<div class="gap-c"><h5>The fix, and who owns it</h5><dl class="dl">'+
+       '<dt>The work</dt><dd>'+modPills(f.work)+'</dd>'+
+       '<dt>Why it closes this</dt><dd>'+esc(f.closes)+'</dd>'+
+       '<dt>What good looks like</dt><dd>'+esc(f.good)+'</dd></dl></div></div></div>';
+  });
+
+  h+='<h3>Where to start, and the one line rule behind the order</h3>';
+  h+='<p class="lead">The rule, so you can check it yourself in one line: the order runs from the area holding your single worst answer, then the next worst, and so on. Not from an average, because the verdict is not an average either, and not from a weighted score we made up, because a weight you cannot check is only our opinion with decimal places on it.</p>';
+  if(M.promoted){
+    h+='<p class="lead"><b>The one stated exception, and it applied here.</b> The outcome you picked was \u201c'+esc(M.goal)+'\u201d, which is served directly by '+esc(M.ord[0].area.name)+'. That moves '+esc(M.ord[0].area.name)+' to the front.</p>';
+  }
+  M.ord.forEach(function(o,i){
+    var mv=MOVES[o.area.key];
+    h+='<div class="move"><div class="num">'+(i+1)+'</div><div><b>'+esc(mv.title)+'</b><div>'+esc(mv.why)+'</div>'+
+       '<div class="meta">'+esc(o.area.name)+' \u00b7 worst answer in this area scored '+o.worst.toFixed(1)+' \u00b7 delivered by '+
+       mv.mods.map(function(k){return MODULES[k].n;}).join(" \u00b7 ")+'</div>'+
+       '<div style="margin-top:6px"><span class="pill '+(i<3?"p-bl":"")+'" style="'+(i<3?"":"background:var(--wash);color:var(--grey)")+'">'+
+       (i<3?"Becomes phase "+(i+1):"Follows the 90 days")+'</span></div></div></div>';
+  });
+  h+='<p class="muted">All four moves are listed. The fourth is not dropped, it simply follows the ninety days. A map is not a plan, so Part 4 sequences it.</p></div>';
+
+  /* ================= PART 4 ================= */
+  var ph=[{tag:"Prove it",wk:"Weeks 1 to 4",pc:0.5},{tag:"Widen it",wk:"Weeks 5 to 9",pc:0.75},{tag:"Compound",wk:"Weeks 10 to 13",pc:1}];
+  h+='<div class="sec" id="p4"><div class="kick">Part 4 \u00b7 The plan</div>';
+  h+='<h2>The first 90 days</h2>';
+  h+='<p class="lead">One move first, then ninety days sequenced in the order Part 3 set. This part works in phases. Every phase names the part of Novus doing the work, and every phase is filtered through the outcome you gave us.</p>';
+  h+='<div class="card" style="border-color:var(--blue)"><div class="kick">Your twelve month outcome, in your words</div>'+
+     '<h4>\u201c'+esc(M.goal||S.typed.goal||"not stated")+'\u201d</h4>'+
+     '<p class="muted" style="margin-bottom:0">If a step below does not serve this, it did not make the plan.</p></div>';
+
+  h+='<div class="grid2" style="margin-top:14px">';
+  h+='<div class="state"><div class="lbl">Today \u00b7 current state</div>';
+  C.gaps.slice(0,3).forEach(function(g){
+    h+='<div class="item"><b>'+esc(g.row.q.t)+'</b><br>'+esc(g.row.label)+'</div>';
+  });
+  if(!C.gaps.length) h+='<div class="item">Nothing scored under 6.5, so there is no current state failing to describe here.</div>';
+  h+='<div class="item"><i>In one sentence: '+esc(co)+' is running a real communications operation, and it leans on '+esc(C.weakest.name)+' at '+C.weakest.score.toFixed(1)+' of 10, with the cost in Part 2 recurring every month whether or not anybody measures it.</i></div></div>';
+  h+='<div class="state" style="background:var(--good-l);border-color:#BBDFD2"><div class="lbl">Day 90 \u00b7 future state</div>';
+  h+='<div class="item">'+esc(MOVES[M.ord[0].area.key].title)+' delivered as one contained piece of work, measured before and after against the Part 2 figures.</div>';
+  h+='<div class="item">'+esc(MOVES[M.ord[1].area.key].title)+' underway with a named owner, not waiting on a hire.</div>';
+  h+='<div class="item">One agreed way coverage arrives and gets reported, so nobody is rebuilding it in a private spreadsheet.</div>';
+  h+='<div class="item"><i>In one sentence: by day 90 the case argues itself, because the measured fix, the second move and the shared way of working already exist.</i></div></div></div>';
+
+  h+='<h3>Three phases, each with a named owner</h3>';
+  h+='<p class="lead">The sequence runs the Part 3 order exactly. Every phase names the part of Novus doing the work, so nothing is ownerless.</p>';
+  ph.forEach(function(p,i){
+    var o=M.ord[i], mv=MOVES[o.area.key], saved=C.cost*rec*p.pc;
+    h+='<div class="phase"><div class="tag">'+p.tag+' \u00b7 '+p.wk+'</div><h4>'+esc(mv.title)+'</h4>'+
+       '<div class="own-by">Delivered by: '+mv.mods.map(function(k){return MODULES[k].n;}).join(" \u00b7 ")+'</div>'+
+       '<p style="margin-top:8px">'+esc(mv.phase)+'</p>'+
+       '<p class="muted" style="margin-bottom:0">Cumulative coverage admin cost avoided by the end of this phase: about '+Math.round(rec*p.pc*100)+'% of the Part 2 figure, roughly '+money(saved)+'. An estimate, from your own figures, under the stated assumption below the chart.</p></div>';
+  });
+  var last=M.ord[3];
+  h+='<div class="phase dash"><div class="tag" style="color:var(--grey)">Follows the 90 days</div><h4>'+esc(MOVES[last.area.key].title)+'</h4>'+
+     '<p style="margin-bottom:0">Fourth in the order, so it sits outside the first ninety days rather than being dropped. '+esc(MOVES[last.area.key].later)+'</p></div>';
+
+  h+='<h3>The trajectory: what standing still costs at each milestone</h3>';
+  h+=chart(C.cost, rec);
+  h+='<p class="chart-note">How to read it. The line starts at your Part 2 figure of '+money(C.cost)+' and falls as each phase lands. Each dot is a milestone and lower is better. Worked in your own numbers: day 90 = '+money(C.cost)+' \u00d7 (1 \u2212 '+Math.round(rec*100)+'%) = '+money(C.cost*(1-rec))+' still going out of the door. What drives the line: the three phases directly above, in the same order. Each drop is a phase landing, and nothing else moves it.</p>';
+  h+=lever("lvRec","How much of the admin time is recovered by day 90","This one is our planning assumption, not your number, and not a Novus promise",10,70,5,S.lever.recover,S.lever.recover+"%");
+  h+='<p class="muted">Novus publishes no figure for time saved, so there is nothing to quote here and we are not going to invent one. 40% is our default because it is the level at which the plan does not depend on a best case. The three phases take 50%, 75% and 100% of whatever you set.</p>';
+  h+='<div class="tiles" style="margin-top:12px">';
+  h+=tile("Recovered by day 30", money(C.cost*rec*0.5), "Cumulative, once phase one lands.");
+  h+=tile("Recovered by day 90", money(C.cost*rec), "Cumulative, across all three phases.");
+  h+=tile("Still going out at day 90", money(C.cost*(1-rec)), "What is left, so nobody claims it all disappears.");
+  h+='</div>';
+
+  h+='<h3>Start small, stack wins</h3>';
+  h+='<div class="card" style="border-color:var(--blue)"><h4>Two weeks, one brand term, run in parallel</h4>'+
+     '<p>The smallest possible version of phase one, and Novus already offers it as a trial. Pick the terms you care about most, have them monitored alongside whatever you do today for two weeks, and measure exactly two things against Part 2: how many pieces of coverage came through that you did not already have, and how many hours your team spent assembling the summary.</p>'+
+     '<p style="margin-bottom:0">Nothing switched off, nothing replaced, nothing committed. Small enough to say yes to this month, real enough to change what next quarter looks like. If it catches nothing you did not already have, that is a useful answer too, and it cost you two weeks of somebody else\u2019s work.</p></div>';
+  h+='<div class="grid2" style="margin-top:14px"><div class="card"><h4>Why now</h4><ul class="bul" style="margin-bottom:0">'+
+     '<li>Nothing in this plan needs a system you have not bought or a person you have not hired.</li>'+
+     '<li>The parallel trial runs against coverage that is happening anyway, so there is nothing to schedule before it can start.</li>'+
+     '<li>The order in Part 3 isolates exactly one place to start, so the first ninety days do not need a committee.</li></ul></div>';
+  h+='<div class="card"><h4>The return</h4><ul class="bul" style="margin-bottom:0">'+
+     '<li>The '+money(C.cost)+' you priced yourself in Part 2, avoided month by month as the phases land.</li>'+
+     '<li>The '+num(C.hoursYear)+' hours a year going back into the communications work rather than into assembling it.</li>'+
+     '<li>'+C.uncovered+' channel'+(C.uncovered===1?"":"s")+' that currently reach nobody, reaching somebody.</li>'+
+     '<li>Estimates, from your own figures, never invented.</li></ul></div></div>';
+  h+='<p class="muted" style="margin-top:14px">If the plan looks right, check the working. Part 5 shows all of it.</p></div>';
+
+  /* ================= PART 5 ================= */
+  h+='<div class="sec" id="p5"><div class="kick">Part 5 \u00b7 The receipts</div>';
+  h+='<h2>Where every answer went</h2>';
+  h+='<p class="lead">Every answer changed something in this report. Here is the trace, so you can check the working. If this was forwarded to you: it came from a five minute check answered by a colleague, and everything above traces back to the answers below. Typed answers are quoted word for word, shape what the report says, and never change a score.</p>';
+  flow().forEach(function(q){
+    var a=S.ans[q.id], t=S.typed[q.id];
+    if(!a && !t) return;
+    var route;
+    if(q.route) route="Set the language this report is written in. It changes the wording, not the scoring.";
+    else if(q.size) route="One of the figures behind the money in Part 2 and the trajectory in Part 4. Read as "+q.read(q.id==="rate"?C.rate:sizeVal(q.id))+".";
+    else if(q.goal) route="Quoted at the top of Part 4. Every phase is filtered through it, and it is the one thing that can change the order in Part 3.";
+    else {
+      var sc=a&&a.s!=null?a.s:null;
+      route = sc==null
+        ? "Answered in your own words, so it is quoted here and in Part 1 and left unscored. "+AREAS[q.area].name+" was estimated from your other areas."
+        : "Scored "+AREAS[q.area].name+" at "+sc.toFixed(1)+", shown as its own row in Part 1, and "+(sc<6.5?"under 6.5, so it has a gap card in Part 3.":"at 6.5 or above, so it is not a gap.");
+    }
+    h+='<div class="rcpt"><div class="tg">'+(a?"Tapped":"Typed")+'</div>'+
+       '<div class="qq">In answer to: '+esc(q.t)+'</div>'+
+       '<div class="aa">\u201c'+esc(a?a.l:t)+'\u201d</div>'+
+       (a&&t?'<div class="aa" style="font-weight:400;font-style:italic">and in your own words: \u201c'+esc(t)+'\u201d</div>':'')+
+       '<div class="rr">\u2192 '+esc(route)+'</div></div>';
+  });
+  h+='<p class="muted" style="margin-top:12px">Nothing you told us was decorative. If an answer is not listed above, it was not asked.</p></div>';
+
+  /* ================= APPENDIX ================= */
+  h+='<div class="sec"><div class="kick g">Appendix</div><h2>How to read this report</h2>';
+  h+='<p class="lead">This glossary travels with the report, because reports get forwarded to people who never saw the questions.</p>';
+  var G=[
+   ["The Coverage Gap Check","A free check that scores how much of your coverage reaches you, how fast, and how much of the work around it is done by hand. It is not a media report and not a trial."],
+   ["A channel","One of the six places coverage happens: print, TV, radio, online news, social media and sponsorship visibility. The count of six comes from what Novus monitors, not from a survey."],
+   ["The four areas","Reach, Speed, Proof and Effort. Each scored 1 to 10 from tapped answers, each with anchors saying what a 1 and a 10 look like, and every answer that fed it shown as its own row."],
+   ["The verdict bands","Finding out last (under 4) means people outside your organisation know before you do. Watching one window (4 to 6) means you see the easy part and the rest is forwarded to you. Watching most of it (6 to 8) means one or two channels or markets still go unseen. Ahead of the coverage (8 or above) means you see it, see it early, and can show what it did. Your band comes from your weakest area, never averaged up."],
+   ["Overall coverage score","The average of your four area scores, shown as a percentage. The verdict deliberately does not use it, because an average hides the one thing letting everything else through."],
+   ["Painkiller or vitamin","Whether this is costing you now or is insurance for later. The printed rule is in Part 1: a weakest area of 5 or below is a painkiller."],
+   ["A gap","Any single answer that scored under 6.5 of 10. Under 4 is High severity, 4 to 6.5 is Medium. Gaps appear once, in Part 3, each next to the thing that closes it."],
+   ["The order in Part 3","Not a weighted score. The order runs from the area holding your single worst answer, with one stated exception: if the outcome you picked is served directly by a different area, that area moves to the front and the report says so."],
+   ["Money figures","Computed only from the three figures you supplied, with the arithmetic printed and every input adjustable. Bands are read at their midpoint and the read-as value is shown. This report invents no money and carries no Novus prices."],
+   ["The recovery percentage","A planning assumption, not a measured result and not a Novus claim. It defaults to 40% and you can move it."],
+   ["The reference point","A stated planning value of 6.0 of 10, used so your area scores have something to sit against. It is not a measured industry survey and is never presented as one."],
+   ["Advertising value equivalent","The practice of putting a currency figure on a mention by pricing the equivalent advertising space. This report does not use it, and Part 2 says why."],
+   ["Media monitoring","Watching print, broadcast, online and social sources for mentions of a named organisation, and delivering them as a usable feed rather than as a search you have to run."]
+  ];
+  G.forEach(function(g){ h+='<div class="gloss"><b>'+esc(g[0])+'</b><span>'+esc(g[1])+'</span></div>'; });
+  h+='<p class="muted" style="margin-top:14px">Every month on the current way of working spends about '+money(C.cost/12)+' again. An estimate, from your own figures.</p></div>';
+
+  /* ================= CTA ================= */
+  h+='<div class="cta"><div class="kick" style="color:#9DB6F0">The next step</div>';
+  h+='<h2>A two week parallel trial, not a sales call</h2>';
+  h+='<p>Your current coverage on one side and the same terms monitored across every channel on the other, for two weeks, side by side. Bring the person who assembles the summary, not only the person who presents it. Bring this report.</p>';
+  h+='<div class="acts" id="actions">'+
+     '<button class="btn" id="aBook">Request a trial</button>'+
+     '<button class="btn alt" id="aDown">Download this report</button>'+
+     '<button class="btn alt" id="aPrint">Print it</button>'+
+     '<button class="btn alt" id="aMail">Email me this report</button>'+
+     '<button class="btn alt" id="aWa">Send on WhatsApp</button>'+
+     '<button class="btn alt" id="aReset">Start again</button></div>';
+  h+='<p class="muted" style="color:#9DB6F0;margin-top:16px">Honest by design, even where it costs the sale. Every money figure above is computed from numbers you supplied and every input is adjustable. Scores come only from tapped answers. Typed answers are quoted and never scored. An assumption is labelled as an assumption wherever it appears. No Novus prices appear anywhere in this report, and if your answers say your current arrangement is working, the report says that instead of selling you a replacement.</p>';
+  h+='<p class="muted" style="color:#9DB6F0">'+esc(honestActions())+'</p>';
+  h+='</div>';
+
+  h+='</div>';
+
+  $("report").innerHTML=h;
+  show("report");
+  wireReport(C);
+  postLead(C);
+}
+
+function tile(l,v,s){ return '<div class="tile"><div class="t-l">'+esc(l)+'</div><div class="t-v">'+esc(v)+'</div><div class="t-s">'+esc(s)+'</div></div>'; }
+function lever(id,label,help,min,max,step,val,disp){
+  return '<div class="lever"><label for="'+id+'">'+esc(label)+'</label><div class="h">'+esc(help)+'</div>'+
+    '<div class="row"><input type="range" id="'+id+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+val+'">'+
+    '<span class="val" id="'+id+'V">'+esc(disp)+'</span></div></div>';
+}
+function shortMoney(n){
+  n=Number(n)||0;
+  if(n>=1000000) return cur().sym+(n/1000000).toFixed(n>=10000000?0:1)+"m";
+  if(n>=10000) return cur().sym+Math.round(n/1000)+"k";
+  return money(n);
+}
+function chart(cost, rec){
+  var W=680,H=230,pad=62;
+  var pts=[{l:"Today",v:cost},{l:"Day 30",v:cost*(1-rec*0.5)},{l:"Day 60",v:cost*(1-rec*0.75)},{l:"Day 90",v:cost*(1-rec)}];
+  var max=cost*1.12, s="";
+  s+='<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="Chart showing the yearly coverage admin cost falling as each phase lands" style="background:#fff;border:1px solid var(--line);border-radius:12px">';
+  for(var g=0;g<=3;g++){
+    var y=pad+(H-pad*1.6)*(g/3);
+    s+='<line x1="'+pad+'" y1="'+y.toFixed(1)+'" x2="'+(W-14)+'" y2="'+y.toFixed(1)+'" stroke="#E4EAF6" stroke-width="1"/>';
+    s+='<text x="4" y="'+(y+4).toFixed(1)+'" font-size="10" fill="#61708F">'+shortMoney(max*(1-g/3))+'</text>';
+  }
+  var d="";
+  pts.forEach(function(p,i){
+    var x=pad+(W-pad-24)*(i/(pts.length-1));
+    var y=pad+(H-pad*1.6)*(1-p.v/max);
+    p.x=x;p.y=y; d+=(i?" L":"M")+x.toFixed(1)+" "+y.toFixed(1);
+  });
+  s+='<path d="'+d+'" fill="none" stroke="#2A4FC4" stroke-width="3" stroke-linejoin="round"/>';
+  pts.forEach(function(p,i){
+    s+='<circle cx="'+p.x.toFixed(1)+'" cy="'+p.y.toFixed(1)+'" r="5.5" fill="#2A4FC4"/>';
+    s+='<text x="'+p.x.toFixed(1)+'" y="'+(p.y-13).toFixed(1)+'" font-size="11.5" font-weight="700" fill="#0C1F4B" text-anchor="'+(i===0?"start":(i===pts.length-1?"end":"middle"))+'">'+money(p.v)+'</text>';
+    s+='<text x="'+p.x.toFixed(1)+'" y="'+(H-8)+'" font-size="11" fill="#61708F" text-anchor="'+(i===0?"start":(i===pts.length-1?"end":"middle"))+'">'+p.l+'</text>';
+  });
+  s+='</svg>';
+  return s;
+}
+
+function wireReport(C){
+  Array.prototype.forEach.call($("report").querySelectorAll(".stop"),function(b){
+    b.onclick=function(){ goTo($(b.getAttribute("data-go"))); };
+  });
+  function bind(id,fn){
+    var el=$(id); if(!el) return;
+    el.oninput=function(){ fn(Number(el.value)); buildReport(); };
+  }
+  bind("lvPeople",function(v){ S.ans.people={l:(S.ans.people?S.ans.people.l:"set by hand"),v:v}; });
+  bind("lvHours", function(v){ S.ans.hours ={l:(S.ans.hours ?S.ans.hours.l :"set by hand"),v:v}; });
+  bind("lvRate",  function(v){ S.rateManual=v; });
+  bind("lvRec",   function(v){ S.lever.recover=v; });
+
+  var b=$("aBook"); if(b) b.onclick=function(){ window.open("https://novusgroup.co.za/","_blank","noopener"); };
+  var p=$("aPrint"); if(p) p.onclick=function(){ window.print(); };
+  var d=$("aDown"); if(d) d.onclick=downloadReport;
+  var m=$("aMail"); if(m) m.onclick=function(){
+    var s="Coverage Gap Check \u2014 "+(S.gate.co||"");
+    var body="Weakest area: "+C.weakest.name+" at "+C.weakest.score.toFixed(1)+" of 10 ("+bandFor(C.weakest.score).name+").%0D%0A"+
+      "Coverage admin cost of standing still: "+money(C.cost)+" a year.%0D%0A"+
+      "Channels not watched: "+C.uncovered+" of 6.%0D%0A"+
+      "First move: "+MOVES[moveOrder(C).ord[0].area.key].title+".%0D%0A%0D%0AFrom the Novus Group Coverage Gap Check.";
+    window.location.href="mailto:"+encodeURIComponent(S.gate.email||"")+"?subject="+encodeURIComponent(s)+"&body="+body;
+  };
+  var w=$("aWa"); if(w) w.onclick=function(){
+    var t="Coverage Gap Check: weakest area "+C.weakest.name+" at "+C.weakest.score.toFixed(1)+"/10, and "+money(C.cost)+" a year going into assembling coverage by hand.";
+    window.open("https://wa.me/?text="+encodeURIComponent(t),"_blank","noopener");
+  };
+  var r=$("aReset"); if(r) r.onclick=function(){
+    S={lane:null,step:0,ans:{},typed:{},rateIdx:null,rateManual:null,gate:{},lever:{recover:40},started:false,posted:false};
+    ["gFirst","gLast","gEmail","gCo"].forEach(function(i){ if($(i)) $(i).value=""; });
+    $("gateErr").innerHTML="";
+    show("home");
+  };
+}
+
+function downloadReport(){
+  var clone=$("report").cloneNode(true);
+  Array.prototype.forEach.call(clone.querySelectorAll(".lever, #actions, .walk"),function(n){ n.parentNode.removeChild(n); });
+  var css=document.querySelector("style").innerHTML;
+  var html='<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Novus Group \u00b7 Coverage Gap Check</title><style>'+css+'</style></head><body>'+clone.innerHTML+'</body></html>';
+  var blob=new Blob([html],{type:"text/html"});
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);
+  a.download="Novus-Coverage-Gap-Check.html";
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+}
+
+/* ============================================================
+   INIT
+   ============================================================ */
+/* ============================================================
+   LIVE / DEMO. The page asks the server what is switched on
+   before it says anything about where the answers went.
+   ============================================================ */
+var LIVE={on:false, email:false, stored:false};
+function askConfig(){
+  try{
+    fetch("/api/config").then(function(r){ return r.ok?r.json():null; }).then(function(j){
+      if(!j||!j.live) return;
+      LIVE.on=true; LIVE.email=!!j.email; LIVE.stored=!!j.stored;
+      var rb=$("ribbon"); if(rb) rb.textContent="Live build";
+      if(!$("report").classList.contains("hidden")) buildReport();
+    }).catch(function(){});
+  }catch(e){}
+}
+function honestFlow(){
+  return LIVE.on
+    ? "This build is running as a service, so the details you entered have reached the Novus team"+(LIVE.email?" and a copy has been emailed to you.":". Nothing has been emailed.")
+    : "This build is running as a standalone file, so your details have reached this page and nowhere else. Use Download this report at the end to keep a copy.";
+}
+function honestActions(){
+  return LIVE.on
+    ? "What is real in this build. Download saves a copy of this page as it currently stands. Print uses your browser. Email opens a draft in your mail app"+(LIVE.email?", and a copy of your figures has already been sent to the address you gave us.":". Automatic sending is not switched on, so nothing has been emailed to you.")+" WhatsApp opens a real share. The trial button opens novusgroup.co.za."
+    : "What is real in this build and what is not. Download saves a copy of this page as it currently stands. Print uses your browser. Email opens a draft in your mail app. WhatsApp opens a real share. The trial button opens novusgroup.co.za. Nothing has been sent anywhere, because this copy is running as a standalone file.";
+}
+
+/* the seller's read: is this ICP, in one line */
+function fitRead(C){
+  var pts=0, why=[];
+  if(C.vol>=600){ pts+=3; why.push("high mention volume ("+num(C.vol)+" a month)"); }
+  else if(C.vol>=150){ pts+=2; why.push("real mention volume ("+num(C.vol)+" a month)"); }
+  else { why.push("low mention volume ("+num(C.vol)+" a month)"); }
+  if(C.uncovered>=4){ pts+=3; why.push(C.uncovered+" of 6 channels unwatched"); }
+  else if(C.uncovered>=2){ pts+=2; why.push(C.uncovered+" channels unwatched"); }
+  if(C.hoursYear>=400){ pts+=2; why.push(num(C.hoursYear)+" hours a year going into it by hand"); }
+  var sup=S.ans.supplier?S.ans.supplier.l:"";
+  if(/not happy/.test(sup)){ pts+=3; why.push("unhappy with the incumbent"); }
+  else if(/No monitoring supplier/.test(sup)){ pts+=2; why.push("no supplier in place"); }
+  else if(/works well enough/.test(sup)){ pts-=2; why.push("incumbent working, switching argument is weak"); }
+  var mk=S.ans.markets?S.ans.markets.l:"";
+  if(/few markets|Many markets/.test(mk)){ pts+=1; why.push("multi market"); }
+  var tier = pts>=8?"PRIORITY" : pts>=5?"CORE" : pts>=3?"POSSIBLE" : "TOO SMALL";
+  return {tier:tier, points:pts, reasons:why.join(", ")};
+}
+function postLead(C){
+  if(!LIVE.on || S.posted) return; S.posted=true;
+  var M=moveOrder(C), f=fitRead(C);
+  var body={
+    first:S.gate.first, last:S.gate.last, email:S.gate.email, company:S.gate.co,
+    lane:LANES[S.lane].name, seat:(S.ans.seat?S.ans.seat.l:S.typed.seat||""),
+    verdict:bandFor(C.weakest.score).name, weakest:C.weakest.name,
+    weakest_score:C.weakest.score.toFixed(1), overall:Math.round(C.overall*10)+"%",
+    gaps:C.gaps.length, channels_uncovered:C.uncovered+" of 6",
+    cost_year:money(C.cost), hours_year:num(C.hoursYear), currency:CURKEY,
+    supplier:(S.ans.supplier?S.ans.supplier.l:""), markets:(S.ans.markets?S.ans.markets.l:""),
+    sponsorship:(S.ans.sponsq?S.ans.sponsq.l:""), volume_month:num(C.vol),
+    goal:(M.goal||S.typed.goal||""), first_move:MOVES[M.ord[0].area.key].title,
+    fit:f.tier+" ("+f.points+") "+f.reasons
+  };
+  try{
+    fetch("/api/lead",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)}).catch(function(){});
+  }catch(e){}
+}
+
+var inited=false;
+function init(){
+  if(inited) return; inited=true;
+  drawCur(); drawLanes(); drawSig(); askConfig();
+  $("heroStart").onclick=function(){ goTo($("laneGrid")); };
+  $("topStart").onclick=function(){ if(S.started&&S.lane){ show("quiz"); drawQ(); } else { show("home"); goTo($("laneGrid")); } };
+  $("heroWhat").onclick=function(){ goTo($("whatBox")); };
+  $("brandBtn").onclick=function(){ show("home"); };
+}
+if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",init); else init();
+</script>
+</body>
+</html>
